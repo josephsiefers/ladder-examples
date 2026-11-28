@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "msa",
-    "rationale": "The document is a framework agreement setting master terms (services, fees, IP, liability, term) under which SOWs for specific engagements will be signed later; its confidentiality clause is only a section within that framework, so the primary purpose is a master services framework."
+    "rationale": "The document sets master framework terms (services standard, personnel, fees and payment, IP, liability, term and termination) under which SOWs will be ordered over time; its confidentiality clause is only a subsidiary section, so its primary purpose is a framework for services."
   },
   "usage": {
     "inputTokens": 2326,
-    "outputTokens": 94
+    "outputTokens": 98
   },
-  "latencyMs": 1814.9718199999988,
-  "recordedAt": "2026-11-28T01:58:09.638Z"
+  "latencyMs": 1424.3077010000015,
+  "recordedAt": "2026-11-28T14:19:22.826Z"
 }

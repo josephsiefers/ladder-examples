@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "sow",
-    "rationale": "The document orders one specific project (warehouse management system implementation) under an existing master services agreement, setting out its scope, deliverables, milestones, acceptance and fixed fees for that project, which is the primary purpose of a statement of work."
+    "rationale": "The document orders one specific project (warehouse management system implementation) under an existing master services agreement, setting out its scope, deliverables, milestones, acceptance and fixed-price fees for that project, which is the primary purpose of a statement of work."
   },
   "usage": {
     "inputTokens": 2096,
-    "outputTokens": 91
+    "outputTokens": 93
   },
-  "latencyMs": 1646.8600110000007,
-  "recordedAt": "2026-11-28T01:58:06.799Z"
+  "latencyMs": 1528.405069999999,
+  "recordedAt": "2026-11-28T14:19:20.119Z"
 }

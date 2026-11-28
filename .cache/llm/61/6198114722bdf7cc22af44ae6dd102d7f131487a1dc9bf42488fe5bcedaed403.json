@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "msa",
-    "rationale": "The document's primary purpose is to set framework terms under which Corvane provides professional services to Fennick over time, covering services, fees, IP, liability, and termination, with specific work to be ordered later under statements of work. It is an MSA, not a SOW, since it orders no work itself."
+    "rationale": "The document's primary purpose is to set the framework terms (services, fees, IP, liability, term and termination) under which Corvane provides professional services to Fennick over time, with specific work ordered later through statements of work; it is not an NDA, DPA, or SOW."
   },
   "usage": {
     "inputTokens": 2153,
-    "outputTokens": 106
+    "outputTokens": 100
   },
-  "latencyMs": 3117.401626,
-  "recordedAt": "2026-11-28T01:57:52.584Z"
+  "latencyMs": 1218.4546100000002,
+  "recordedAt": "2026-11-28T14:19:06.077Z"
 }

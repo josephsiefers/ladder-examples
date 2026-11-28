@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "msa",
-    "rationale": "The document is a framework services agreement setting master terms (services, personnel, fees, IP, liability, term) under which specific engagements are later ordered via statements of work; its confidentiality clause is only a subsidiary section and does not make it an NDA."
+    "rationale": "The document is a framework services agreement setting master terms (services, personnel, fees, IP, liability, term) under which specific engagements are later ordered via statements of work; its confidentiality clause is only one section of that framework, so its primary purpose is the master services framework."
   },
   "usage": {
     "inputTokens": 2326,
-    "outputTokens": 95
+    "outputTokens": 99
   },
-  "latencyMs": 1108.7676809999994,
-  "recordedAt": "2026-11-28T01:58:03.210Z"
+  "latencyMs": 1095.560368999999,
+  "recordedAt": "2026-11-28T14:19:15.879Z"
 }

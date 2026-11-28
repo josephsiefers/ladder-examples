@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information Corvid discloses to Lantern Ridge so they can discuss a possible minority investment; most clauses define confidential information and set confidentiality, use, and return obligations. Its one-way structure and the indemnity and law clauses do not change that purpose."
+    "rationale": "The document's primary purpose is to protect confidential information Corvid discloses to Lantern Ridge so they can discuss a possible minority investment; most clauses define confidential information and the obligations to keep it secret, so it is a non-disclosure agreement despite its one-way structure and ancillary clauses."
   },
   "usage": {
     "inputTokens": 3346,
     "outputTokens": 114
   },
-  "latencyMs": 2321.2184309999993,
-  "recordedAt": "2026-11-28T01:58:01.401Z"
+  "latencyMs": 1107.2605249999997,
+  "recordedAt": "2026-11-28T14:19:13.191Z"
 }

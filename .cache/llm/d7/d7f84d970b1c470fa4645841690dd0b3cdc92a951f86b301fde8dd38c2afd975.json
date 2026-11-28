@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information the seller discloses so the buyer can evaluate a possible purchase; nearly all its clauses define confidential information and the duties to keep it secret, with the non-solicit and return provisions serving that purpose. Its self-description as a 'Confidentiality Letter' is consistent with this, so it is a non-disclosure agreement rather than a letter of intent or other document."
+    "rationale": "The document's primary purpose is to protect confidential information the Discloser shares with the Recipient so it can evaluate a possible purchase; most clauses define confidential information and set confidentiality undertakings, permitted disclosure, return, and duration. The non-approach clause and the letter's title do not change that primary purpose."
   },
   "usage": {
     "inputTokens": 2024,
-    "outputTokens": 151
+    "outputTokens": 118
   },
-  "latencyMs": 1083.0099149999987,
-  "recordedAt": "2026-11-28T01:58:01.703Z"
+  "latencyMs": 931.3385149999995,
+  "recordedAt": "2026-11-28T14:19:14.296Z"
 }

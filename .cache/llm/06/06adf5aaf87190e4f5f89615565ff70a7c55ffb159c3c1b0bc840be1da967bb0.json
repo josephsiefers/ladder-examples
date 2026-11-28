@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information exchanged between the parties so they can evaluate a possible collaboration; most clauses define confidential information and the duties to keep it secret, with no services, data processing, or project scope terms governing the main relationship."
+    "rationale": "The document's primary purpose is to protect confidential information exchanged between the parties so they can evaluate a possible collaboration; most clauses define Confidential Information and the duties to keep it secret, so it is a mutual NDA despite some ancillary clauses like indemnity and non-solicitation."
   },
   "usage": {
     "inputTokens": 3432,
-    "outputTokens": 98
+    "outputTokens": 111
   },
-  "latencyMs": 1168.0593350000004,
-  "recordedAt": "2026-11-28T01:57:54.196Z"
+  "latencyMs": 1148.025608,
+  "recordedAt": "2026-11-28T14:19:08.261Z"
 }
