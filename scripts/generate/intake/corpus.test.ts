@@ -6,7 +6,7 @@ import { assembleIntake } from "./assemble";
 import { INTAKE_CORPUS, INTAKE_COVERAGE, loadCopiedContracts } from "./corpus";
 import { readAsIntake } from "./intake.fixtures";
 import { loadIntakeLibrary } from "./library";
-import type { IntakePlantSpec } from "./spec";
+import { DISGUISES, type IntakePlantSpec } from "./spec";
 
 const { specs, filesOf } = await INTAKE_CORPUS.load({});
 const library = await loadIntakeLibrary();
@@ -90,6 +90,17 @@ describe("the committed intake corpus", () => {
     expect(baseTypes.size).toBeGreaterThanOrEqual(3);
   });
 
+  it("has at least 4 disguised hybrids, in both splits, using every disguise in both", () => {
+    const disguised = specs.filter(({ disguise }) => disguise !== undefined);
+    expect(disguised.length).toBeGreaterThanOrEqual(4);
+    for (const split of ["dev", "test"] as const) {
+      const used = new Set(disguised.filter((spec) => spec.split === split).map((s) => s.disguise));
+      expect({ split, used }).toEqual({ split, used: new Set(DISGUISES) });
+    }
+    for (const { id, ambiguity } of disguised)
+      expect({ id, ambiguity }).toEqual({ id, ambiguity: "hybrid" });
+  });
+
   it("gives every hybrid an ingredient of a type other than its gold type", () => {
     for (const { id, docType, ambiguity, ingredients } of specs) {
       if (ambiguity !== "hybrid") continue;
@@ -122,6 +133,40 @@ describe("the committed intake corpus", () => {
     }
   });
 
+  it("never cites a misleading title, which names a type other than the document's", () => {
+    for (const { spec, intake } of built) {
+      if (spec.disguise !== "misleading-title") continue;
+      expect({ id: spec.id, evidence: intake.goldCase.evidence.docType }).not.toEqual({
+        id: spec.id,
+        evidence: expect.arrayContaining([TITLE_EVIDENCE]),
+      });
+    }
+  });
+
+  it("puts each ingredient-first hybrid's ingredients before its opening", () => {
+    for (const { spec, document, intake } of built) {
+      if (spec.disguise !== "ingredient-first") continue;
+      const [, firstCited] = intake.goldCase.evidence.docType;
+      expect({ id: spec.id, first: document.paragraphs.find(({ id }) => id)?.id }).not.toEqual({
+        id: spec.id,
+        first: firstCited,
+      });
+      expect(firstCited).not.toMatch(/^1\./);
+    }
+  });
+
+  it("gives each dominant-ingredient hybrid more ingredient words than base document words", async () => {
+    // The same seed builds the same base document clean, so the hybrid's extra words are its ingredients'.
+    for (const { spec, document } of built) {
+      if (spec.disguise !== "dominant-ingredient") continue;
+      const bare = { ...spec, ambiguity: "clean" as const, ingredients: [], disguise: undefined };
+      const { markdown } = assembleIntake(bare, library, contracts);
+      const base = words((await readAsIntake(spec.id, markdown)).paragraphs);
+      const ingredient = words(document.paragraphs) - base;
+      expect({ id: spec.id, dominant: ingredient > base }).toEqual({ id: spec.id, dominant: true });
+    }
+  });
+
   it("cites the title only where the title names the document's type", () => {
     // The title establishes primary purpose only when it names the type, e.g. "Statement of Work".
     const names: Record<Exclude<(typeof DOC_TYPES)[number], "other">, RegExp> = {
@@ -142,22 +187,26 @@ describe("the committed intake corpus", () => {
     }
   });
 
-  it("cites, as evidence, the title and only paragraph IDs its document has", () => {
-    for (const { intake, document } of built) {
-      const [title, ...ids] = intake.goldCase.evidence.docType;
+  it("cites, as evidence, the title unless it misleads, and only paragraph IDs its document has", () => {
+    for (const { spec, intake, document } of built) {
+      const cited = intake.goldCase.evidence.docType;
+      const ids = cited.filter((id) => id !== TITLE_EVIDENCE);
       const known = document.paragraphs.flatMap(({ id }) => (id === undefined ? [] : [id]));
-      expect(title).toBe(TITLE_EVIDENCE);
+      const titled = spec.disguise === "misleading-title" ? ids : [TITLE_EVIDENCE, ...ids];
+      expect(cited).toEqual(titled);
       expect(ids.length).toBeGreaterThan(0);
       expect(known).toEqual(expect.arrayContaining(ids));
     }
   });
 
-  it("assembles each library document to 1–2 pages", () => {
+  it("assembles each library document to 1–2 pages, or a dominant-ingredient one to 3", () => {
+    // A dominant ingredient outweighs a 1–2 page base, so it may run to an NDA copy's length.
     for (const { spec, document } of built.filter(
       (entry) => entry.spec.base.source === "library",
     )) {
       const count = words(document.paragraphs);
-      expect({ id: spec.id, inRange: count >= 400 && count <= 900 }).toEqual({
+      const most = spec.disguise === "dominant-ingredient" ? 1_350 : 900;
+      expect({ id: spec.id, inRange: count >= 400 && count <= most }).toEqual({
         id: spec.id,
         inRange: true,
       });
@@ -223,6 +272,27 @@ describe("the intake corpus's coverage gate", () => {
     const noTestHybrids = specs.map((spec) => (spec.split === "test" ? clean(spec) : spec));
     expect(gate(noTestHybrids)[0]).toBe(
       "error: coverage minimums not met (1 in dev, 1 in test) for 1 plant(s): hybrid in test; add or change plant specs.",
+    );
+  });
+
+  it("refuses fewer than 4 disguised hybrids", () => {
+    const disguised = specs.filter(({ disguise }) => disguise !== undefined);
+    const fewer = specs.map((spec) =>
+      disguised.slice(3).includes(spec) ? { ...spec, disguise: undefined } : spec,
+    );
+    expect(INTAKE_CORPUS.gate?.(fewer)).toEqual([
+      "error: the intake corpus has 3 disguised hybrids; it needs at least 4. Give a hybrid plant spec a disguise.",
+    ]);
+  });
+
+  it("refuses a split missing a disguise", () => {
+    const noTestTitle = specs.map((spec) =>
+      spec.split === "test" && spec.disguise === "misleading-title"
+        ? { ...spec, disguise: undefined }
+        : spec,
+    );
+    expect(gate(noTestTitle)[0]).toBe(
+      "error: coverage minimums not met (1 in dev, 1 in test) for 1 plant(s): disguised: misleading-title in test; add or change plant specs.",
     );
   });
 

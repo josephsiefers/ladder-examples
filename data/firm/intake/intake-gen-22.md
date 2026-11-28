@@ -1,4 +1,4 @@
-# Data Processing Agreement
+# Data Sharing Agreement
 
 ## 1. Parties and Purpose
 
@@ -40,6 +40,14 @@
 
 8.1 The Processor shall pass to the Controller, within five working days, any request it receives from an employee to access, correct or erase their personal data, and shall not answer it except on the Controller's instructions. Once a year, or after a personal data breach, the Controller may audit the Processor's compliance with this agreement on fourteen days' notice.
 
-## 9. Return and Deletion
+## 9. Confidentiality
 
-9.1 On termination or expiry of the services agreement, the Processor shall stop processing the personal data, return it to the Controller in the format the Controller reasonably asks for, and then securely delete all copies, certifying in writing that it has done so. The Processor may keep only what the law requires it to keep, and shall keep that confidential.
+9.1 In this clause, "Confidential Information" means all information, in whatever form, that one party discloses to the other in connection with this agreement and that is marked as confidential or that a reasonable person would understand to be confidential.
+
+9.2 The receiving party shall keep the other party's Confidential Information secret, use it only to perform this agreement, and disclose it only to those of its employees and advisers who need to know it and are bound by duties of confidence no less strict than this clause.
+
+9.3 These obligations do not apply to information that is or becomes public other than through a breach of this clause, or that the law or a regulator requires to be disclosed. They continue for five years after this agreement ends.
+
+## 10. Return and Deletion
+
+10.1 On termination or expiry of the services agreement, the Processor shall stop processing the personal data, return it to the Controller in the format the Controller reasonably asks for, and then securely delete all copies, certifying in writing that it has done so. The Processor may keep only what the law requires it to keep, and shall keep that confidential.

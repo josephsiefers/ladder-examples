@@ -1,6 +1,14 @@
 {
   "docType": "msa",
-  "titles": ["Master Services Agreement", "Master Services and Consulting Agreement", "Framework Services Agreement"],
+  "titles": [
+    "Master Services Agreement",
+    "Master Services and Consulting Agreement",
+    "Framework Services Agreement"
+  ],
+  "misleadingTitles": [
+    "Data Processing Terms",
+    "Data Protection Terms"
+  ],
   "openingHeading": "Parties and Background",
   "openings": [
     [

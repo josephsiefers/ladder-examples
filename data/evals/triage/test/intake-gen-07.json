@@ -4,13 +4,13 @@
   },
   "gold": {
     "docType": "msa",
-    "ambiguity": "clean"
+    "ambiguity": "hybrid"
   },
   "evidence": {
     "docType": [
       "title",
-      "1.1",
-      "1.2"
+      "2.1",
+      "2.2"
     ]
   }
 }

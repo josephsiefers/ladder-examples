@@ -10,14 +10,19 @@ const store = createEvalStore();
 const cases = await store.loadCases(definition, "dev");
 
 describe.each(SPLITS)("the triage eval's %s cases", (split) => {
-  // The UC2 spec: every gold label carries evidence, the title plus the paragraphs that show primary purpose.
-  it("cite the title first, and each evidence ID resolves to the document's title or paragraph text", async () => {
+  // The UC2 spec: every gold label carries evidence, the title plus the paragraphs that show
+  // primary purpose; a disguised hybrid's misleading title is left out.
+  it("cite the title, if at all, first, and each evidence ID resolves to the document's title or paragraph text", async () => {
     const splitCases = await store.loadCases(definition, split);
     expect(splitCases.length).toBeGreaterThan(0);
     for (const evalCase of splitCases) {
       const document = await documents.readIntake(evalCase.input.documentId);
-      const [title, ...ids] = evalCase.evidence?.docType ?? [];
-      expect(title, `${evalCase.id} cites the title first`).toBe(TITLE_EVIDENCE);
+      const cited = evalCase.evidence?.docType ?? [];
+      const ids = cited.filter((id) => id !== TITLE_EVIDENCE);
+      expect(
+        cited.slice(cited.length - ids.length),
+        `${evalCase.id} cites the title first`,
+      ).toEqual(ids);
       expect(await definition.evidenceText(evalCase.input, TITLE_EVIDENCE)).toBe(document.title);
       for (const id of ids) {
         const text = await definition.evidenceText(evalCase.input, id);

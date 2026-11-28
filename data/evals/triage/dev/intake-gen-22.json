@@ -4,11 +4,10 @@
   },
   "gold": {
     "docType": "dpa",
-    "ambiguity": "clean"
+    "ambiguity": "hybrid"
   },
   "evidence": {
     "docType": [
-      "title",
       "1.1",
       "1.2"
     ]

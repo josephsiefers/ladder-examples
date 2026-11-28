@@ -6,14 +6,16 @@ import type { IntakeLibrary } from "./library";
 import type { IntakePlantSpec } from "./spec";
 
 /**
- * A small intake library: one MSA kind whose every variant says which one it is, and three
- * ingredients: a confidentiality section, a data schedule and a placeholder-free section.
+ * A small intake library: one MSA kind whose every variant says which one it is, with titles
+ * that point to another type, and four ingredients: a confidentiality section, a long one that
+ * outweighs the MSA, a data schedule and a placeholder-free section.
  */
 export const LIBRARY: IntakeLibrary = {
   kinds: {
     msa: {
       docType: "msa",
       titles: ["Master Services Agreement", "Framework Services Agreement"],
+      misleadingTitles: ["Data Processing Terms", "Data Protection Terms"],
       openingHeading: "Parties and Background",
       openings: [
         ["Opening A names {{first}} and {{second}}.", "Opening A sets the master terms."],
@@ -41,6 +43,21 @@ export const LIBRARY: IntakeLibrary = {
       heading: "Schedule: Data Processing",
       placement: "schedule",
       variants: [["Schedule A."], ["Schedule B."]],
+    },
+    "long-secrecy": {
+      docType: "nda",
+      heading: "Confidential Information",
+      placement: "section",
+      variants: [
+        [
+          "Long secrecy A: each party keeps the other's confidential information secret, uses it only for the agreement, and tells no one.",
+          "Long secrecy A, more: each party returns or destroys it on request, and the duty lasts five years after the agreement ends.",
+        ],
+        [
+          "Long secrecy B: neither party discloses the other's confidential information to anyone, except its advisers who need it and are bound to secrecy.",
+          "Long secrecy B, more: the duty survives the end of the agreement for five years, and breach may be restrained by injunction.",
+        ],
+      ],
     },
     "no-poaching": {
       docType: "other",

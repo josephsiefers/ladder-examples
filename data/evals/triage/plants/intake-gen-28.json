@@ -19,6 +19,7 @@
     ]
   },
   "ingredients": [
-    "confidentiality-section"
-  ]
+    "confidentiality-terms"
+  ],
+  "disguise": "dominant-ingredient"
 }
