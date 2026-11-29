@@ -56,4 +56,4 @@ Dev split, routing by type with Haiku, 18 documents × 3 runs, recorded live on 
 **Upgrade trigger: not fired.** Hybrid accuracy is not below clean accuracy, disguised hybrids included. This rests on 5 hybrid documents, one per disguise, on the dev split only, and an answer key a human has not yet reviewed. Every disguise still leaves the primary purpose stated in the opening.
 
 ## Tickets
-#10, #11 (with its sub-ticket #36), #12, #13, #37.
+#10, #11 (with its sub-tickets #31, #32, #33, #34, #35 and #36), #12, #13, #37.
