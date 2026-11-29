@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "other",
-    "rationale": "The document is an audit engagement letter whose primary purpose is to set out the terms of an external audit (scope, responsibilities, fees, liability), which is not an NDA, MSA, DPA, or SOW and so falls under other."
+    "rationale": "The document is an audit engagement letter whose primary purpose is to set out the terms of an external audit of the Company's financial statements, including scope, responsibilities, fees and liability. It is not a confidentiality agreement, framework services contract for ongoing services, data processing agreement, or project-specific statement of work, so it falls under other."
   },
   "usage": {
     "inputTokens": 2007,
-    "outputTokens": 89
+    "outputTokens": 121
   },
-  "latencyMs": 1434.1584030000013,
-  "recordedAt": "2026-11-28T01:58:08.309Z"
+  "latencyMs": 1721.323723999998,
+  "recordedAt": "2026-11-28T14:19:21.843Z"
 }

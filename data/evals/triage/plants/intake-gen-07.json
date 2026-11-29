@@ -3,7 +3,7 @@
   "split": "test",
   "seed": 2049,
   "docType": "msa",
-  "ambiguity": "clean",
+  "ambiguity": "hybrid",
   "base": {
     "source": "library",
     "kind": "msa",
@@ -18,5 +18,8 @@
       }
     ]
   },
-  "ingredients": []
+  "ingredients": [
+    "confidentiality-section"
+  ],
+  "disguise": "ingredient-first"
 }

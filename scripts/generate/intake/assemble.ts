@@ -2,7 +2,7 @@ import { parseContract, TITLE_EVIDENCE } from "../../../src/core/documents";
 import { createRng } from "../rng";
 import { fillTemplate } from "../template";
 import type { Ingredient, IntakeLibrary, Kind } from "./library";
-import type { IntakeGoldCase, IntakePlantSpec } from "./spec";
+import type { Disguise, IntakeGoldCase, IntakePlantSpec } from "./spec";
 
 export interface GeneratedIntake {
   documentId: string;
@@ -32,8 +32,9 @@ interface NamedIngredient extends Ingredient {
  * assembled from seeded title, opening and section variants; an NDA base is a UC1 contract,
  * copied byte for byte from `contracts` (by contract ID). A hybrid adds its ingredients, each a
  * seeded variant: a section goes before the base document's closing section, a schedule after
- * every section. Gold cites the title and the base document's paragraphs that establish primary
- * purpose. Fails on a spec whose answer key would not hold by construction.
+ * every section. A disguise changes that: see `assembleFromKind`. Gold cites the title, unless it
+ * is misleading, and the base document's paragraphs that establish primary purpose. Fails on a
+ * spec whose answer key, or disguise, would not hold by construction.
  */
 export function assembleIntake(
   spec: IntakePlantSpec,
@@ -60,10 +61,20 @@ export function assembleIntake(
     );
   }
 
+  if (spec.disguise !== undefined && base.source !== "library") {
+    fail("a copied NDA cannot be disguised; build the disguised hybrid from a library kind.");
+  }
+
   const rng = createRng(spec.seed);
   const { markdown, evidence } =
     base.source === "library"
-      ? assembleFromKind(base, kindOf(base.kind), ingredients, rng)
+      ? assembleFromKind(
+          { ...base, docType: spec.docType, disguise: spec.disguise },
+          kindOf(base.kind),
+          ingredients,
+          rng,
+          fail,
+        )
       : copyNda(
           base.contractId,
           contracts.get(base.contractId) ?? fail(`no contract ${base.contractId} to copy.`),
@@ -78,14 +89,14 @@ export function assembleIntake(
     goldCase: {
       input: { documentId: spec.id },
       gold: { docType: spec.docType, ambiguity: spec.ambiguity },
-      evidence: { docType: [TITLE_EVIDENCE, ...evidence] },
+      evidence: { docType: evidence },
     },
   };
 }
 
 interface Assembled {
   markdown: string;
-  /** The paragraph IDs that establish primary purpose. */
+  /** The title marker, unless the title misleads, then the paragraph IDs that establish primary purpose. */
   evidence: string[];
 }
 
@@ -94,9 +105,10 @@ function ingredientSections(
   ingredients: readonly NamedIngredient[],
   rng: Rng,
   values: Readonly<Record<string, string>>,
-): { sections: Section[]; schedules: Section[] } {
-  const filled = ingredients.map(({ name, heading, placement, variants }) => ({
+): { sections: Section[]; schedules: Section[]; filled: FilledIngredient[] } {
+  const filled = ingredients.map(({ name, heading, placement, variants, docType }) => ({
     placement,
+    docType,
     section: {
       heading,
       paragraphs: rng.pick(variants).map((text) => fillTemplate(text, values, `intake/${name}`)),
@@ -104,8 +116,17 @@ function ingredientSections(
   }));
   const where = (placement: Ingredient["placement"]) =>
     filled.flatMap((entry) => (entry.placement === placement ? [entry.section] : []));
-  return { sections: where("section"), schedules: where("schedule") };
+  return { sections: where("section"), schedules: where("schedule"), filled };
 }
+
+/** One ingredient's filled section, with its document type and where it goes. */
+interface FilledIngredient extends Pick<Ingredient, "docType" | "placement"> {
+  section: Section;
+}
+
+/** The words in some sections' paragraphs, headings excluded. */
+const wordsIn = (sections: readonly Section[]) =>
+  sections.flatMap(({ paragraphs }) => paragraphs.join(" ").split(/\s+/)).length;
 
 /** A numbered section: its heading, then each paragraph with its paragraph ID. */
 function renderSection(number: number, { heading, paragraphs }: Section): string[] {
@@ -121,15 +142,24 @@ const block = (section: Section, number: number) =>
 
 /**
  * Section 1 is the opening, then every section in library order, each from a seeded variant, with
- * the ingredients' sections before the last of them and their schedules after.
+ * the ingredients' sections before the last of them and their schedules after. A disguise changes
+ * that: `ingredient-first` puts every ingredient before the opening, in spec order; `misleading-title` takes the
+ * title from the kind's misleading titles, and leaves it out of evidence; `dominant-ingredient`
+ * fails unless the ingredients of other types have more words than the base document's own.
  */
 function assembleFromKind(
-  base: LibraryBase,
+  base: LibraryBase & { docType: Kind["docType"]; disguise: Disguise | undefined },
   kind: Kind,
   ingredients: readonly NamedIngredient[],
   rng: Rng,
+  fail: (message: string) => never,
 ): Assembled {
-  const title = rng.pick(kind.titles);
+  const { disguise } = base;
+  const misleading = disguise === "misleading-title";
+  const titles = misleading
+    ? (kind.misleadingTitles ?? fail(`kind ${base.kind} has no misleading titles.`))
+    : kind.titles;
+  const title = rng.pick(titles);
   const opening = rng.pick(kind.openings);
   const [first, second] = base.parties;
   const values = {
@@ -148,14 +178,29 @@ function assembleFromKind(
     })),
   ];
   const added = ingredientSections(ingredients, rng, values);
-  const sections = [...own.slice(0, -1), ...added.sections, ...own.slice(-1), ...added.schedules];
+  if (disguise === "dominant-ingredient") {
+    const others = added.filled.filter(({ docType }) => docType !== base.docType);
+    const theirs = wordsIn(others.map(({ section }) => section));
+    const ours = wordsIn(own);
+    if (theirs <= ours) {
+      fail(
+        `its ingredients of other types have ${theirs} words, no more than its base document's ${ours}; a dominant ingredient must outweigh the base document.`,
+      );
+    }
+  }
+  const sections =
+    disguise === "ingredient-first"
+      ? [...added.filled.map(({ section }) => section), ...own]
+      : [...own.slice(0, -1), ...added.sections, ...own.slice(-1), ...added.schedules];
   const lines = [`# ${title}`];
   for (const [index, section] of sections.entries()) {
     lines.push("", ...renderSection(index + 1, section));
   }
+  const openingNumber = sections.indexOf(own[0] as Section) + 1;
+  const cited = opening.map((_, at) => `${openingNumber}.${at + 1}`);
   return {
     markdown: `${lines.join("\n")}\n`,
-    evidence: opening.map((_, at) => `1.${at + 1}`),
+    evidence: misleading ? cited : [TITLE_EVIDENCE, ...cited],
   };
 }
 
@@ -182,7 +227,7 @@ function copyNda(
   if (last === undefined || definition === undefined) {
     return fail(`contract ${contractId} has no section 2 to cite.`);
   }
-  const evidence = [last, definition];
+  const evidence = [TITLE_EVIDENCE, last, definition];
   if (ingredients.length === 0) return { markdown: source, evidence };
 
   const { sections, schedules } = ingredientSections(ingredients, rng, {});

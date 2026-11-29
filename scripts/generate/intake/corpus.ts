@@ -7,7 +7,7 @@ import { loadSpecs } from "../plants";
 import type { Corpus } from "../run-corpus";
 import { assembleIntake } from "./assemble";
 import { loadIntakeLibrary } from "./library";
-import { type IntakePlantSpec, intakePlantSpecSchema } from "./spec";
+import { DISGUISES, type IntakePlantSpec, intakePlantSpecSchema } from "./spec";
 
 /** One plant spec per generated intake document, named `<id>.json`. */
 const PLANTS_DIR = fileURLToPath(new URL("../../../data/evals/triage/plants/", import.meta.url));
@@ -18,14 +18,21 @@ const CONTRACTS_DIR = fileURLToPath(new URL("../../../data/firm/contracts/", imp
 /** The row that counts hybrid documents, of any type. */
 const HYBRID = "hybrid";
 
+/** The row that counts disguised hybrids with one disguise, e.g. `disguised: misleading-title`. */
+const disguised = (disguise: string) => `disguised: ${disguise}`;
+
 /**
- * What the intake corpus must cover in each split: every document type, and hybrid documents.
- * One row per document type, then a row for hybrids.
+ * What the intake corpus must cover in each split: every document type, hybrid documents, and
+ * every disguise. One row per document type, then a row for hybrids, then one per disguise.
  */
 export const INTAKE_COVERAGE: CoveragePlan<IntakePlantSpec> = {
-  label: "Type, or hybrid",
-  plants: [...DOC_TYPES, HYBRID],
-  plantsOf: ({ docType, ambiguity }) => (ambiguity === HYBRID ? [docType, HYBRID] : [docType]),
+  label: "Type, hybrid or disguise",
+  plants: [...DOC_TYPES, HYBRID, ...DISGUISES.map(disguised)],
+  plantsOf: ({ docType, ambiguity, disguise }) => [
+    docType,
+    ...(ambiguity === HYBRID ? [HYBRID] : []),
+    ...(disguise === undefined ? [] : [disguised(disguise)]),
+  ],
   minimums: { dev: 1, test: 1 },
 };
 
@@ -35,7 +42,13 @@ const SIZE = { dev: 18, test: 12 } as const;
 /** The fewest hybrid documents the intake corpus may have (the UC2 spec). */
 const MIN_HYBRIDS = 6;
 
-/** The intake corpus's checks beyond its coverage table: its sizes and its number of hybrids. */
+/** The fewest disguised hybrids the intake corpus may have (#37). */
+const MIN_DISGUISED = 4;
+
+/**
+ * The intake corpus's checks beyond its coverage table: its sizes, its number of hybrids, and its
+ * number of disguised hybrids.
+ */
 export function intakeGate(specs: readonly IntakePlantSpec[]): string[] {
   const errors: string[] = [];
   const dev = specs.filter(({ split }) => split === "dev").length;
@@ -49,6 +62,12 @@ export function intakeGate(specs: readonly IntakePlantSpec[]): string[] {
   if (hybrids < MIN_HYBRIDS) {
     errors.push(
       `error: the intake corpus has ${hybrids} hybrid documents; it needs at least ${MIN_HYBRIDS}. Add ingredients to a clean plant spec.`,
+    );
+  }
+  const disguisedCount = specs.filter(({ disguise }) => disguise !== undefined).length;
+  if (disguisedCount < MIN_DISGUISED) {
+    errors.push(
+      `error: the intake corpus has ${disguisedCount} disguised hybrids; it needs at least ${MIN_DISGUISED}. Give a hybrid plant spec a disguise.`,
     );
   }
   return errors;

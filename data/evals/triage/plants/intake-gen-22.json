@@ -3,7 +3,7 @@
   "split": "dev",
   "seed": 2154,
   "docType": "dpa",
-  "ambiguity": "clean",
+  "ambiguity": "hybrid",
   "base": {
     "source": "library",
     "kind": "dpa",
@@ -18,5 +18,8 @@
       }
     ]
   },
-  "ingredients": []
+  "ingredients": [
+    "confidentiality-section"
+  ],
+  "disguise": "misleading-title"
 }

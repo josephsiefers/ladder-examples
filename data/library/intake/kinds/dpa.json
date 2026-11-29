@@ -5,6 +5,10 @@
     "Data Processing Addendum",
     "Data Protection Agreement"
   ],
+  "misleadingTitles": [
+    "Data Sharing Agreement",
+    "Confidential Information Sharing Agreement"
+  ],
   "openingHeading": "Parties and Purpose",
   "openings": [
     [

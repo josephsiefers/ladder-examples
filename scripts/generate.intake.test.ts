@@ -60,11 +60,16 @@ describe("npm run generate -- intake", () => {
     expect(await tree(outRoot)).toEqual(first);
   });
 
-  it("prints the coverage table by document type and hybrids per split, and what it wrote", async () => {
+  it("prints the coverage table by document type, hybrids and disguises per split, and what it wrote", async () => {
     await generate();
     const printed = output.join("\n");
-    expect(printed).toContain("| Type, or hybrid | Dev (min 1) | Test (min 1) | |");
-    for (const row of ["nda", "msa", "dpa", "sow", "other", "hybrid"]) {
+    expect(printed).toContain("| Type, hybrid or disguise | Dev (min 1) | Test (min 1) | |");
+    const disguises = [
+      "disguised: dominant-ingredient",
+      "disguised: ingredient-first",
+      "disguised: misleading-title",
+    ];
+    for (const row of ["nda", "msa", "dpa", "sow", "other", "hybrid", ...disguises]) {
       expect(printed).toMatch(new RegExp(`\\| ${row} \\| \\d+ \\| \\d+ \\| ok \\|`));
     }
     expect(output.at(-1)).toBe(

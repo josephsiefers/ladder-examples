@@ -129,6 +129,10 @@ _Avoid_: Pure document, simple document, single-type document
 **Hybrid document**:
 An intake document whose substance spans more than one document type, such as an MSA with built-in confidentiality terms. The counterpart of a clean document.
 
+**Disguised hybrid**:
+A hybrid document whose primary purpose is obscured, the way real ones often are: an ingredient that dominates it by length, an ingredient that comes before its primary purpose is stated, or a title that points to another document type. The disguise is a property of how the intake generator builds it, named in its plant spec. Its ambiguity is still hybrid, and it says nothing about whether a model marks it routine or unusual.
+_Avoid_: Hard hybrid, tricky document
+
 **Ingredient**:
 A piece of another document type's substance, such as a confidentiality section or a DPA schedule, that the intake generator adds to a base document to make it a hybrid document. The hybrid keeps its base document's type, so at least one of its ingredients is of a different type. A clean document has none.
 _Avoid_: Plant, add-on

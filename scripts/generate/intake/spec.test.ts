@@ -37,4 +37,18 @@ describe("intakePlantSpecSchema", () => {
         .success,
     ).toBe(true);
   });
+
+  it("accepts a disguise only on a hybrid document", () => {
+    const hybrid = { ...MSA_SPEC, ambiguity: "hybrid", ingredients: ["x"] };
+    for (const disguise of ["dominant-ingredient", "ingredient-first", "misleading-title"]) {
+      expect(intakePlantSpecSchema.safeParse({ ...hybrid, disguise }).success).toBe(true);
+    }
+    expect(intakePlantSpecSchema.safeParse({ ...hybrid, disguise: "tiny-font" }).success).toBe(
+      false,
+    );
+    const clean = intakePlantSpecSchema.safeParse({ ...MSA_SPEC, disguise: "ingredient-first" });
+    expect(
+      clean.error?.issues.map((issue) => ({ path: issue.path, message: issue.message })),
+    ).toEqual([{ path: ["disguise"], message: "only a hybrid document can be disguised" }]);
+  });
 });

@@ -36,8 +36,8 @@
 ## Datasets
 
 - **smoke:** 5 hand-written intake documents, one per type (#10).
-- **dev / test:** 30 intake documents (18 dev, 12 test): about 10 NDAs taken from UC1's generated corpus and about 20 generated others, including at least 6 hybrids across types (#11).
-- Each gold label carries `docType`, `ambiguity: clean | hybrid`, and evidence (the title plus the paragraphs that show primary purpose).
+- **dev / test:** 30 intake documents (18 dev, 12 test): about 10 NDAs taken from UC1's generated corpus and about 20 generated others, including at least 6 hybrids across types (#11), at least 4 of them disguised hybrids in both splits (#37).
+- Each gold label carries `docType`, `ambiguity: clean | hybrid`, and evidence (the title plus the paragraphs that show primary purpose). A disguised hybrid's misleading title is never cited. A disguise is a generator property, named in the plant spec, not an ambiguity value.
 
 ## Scoring
 
@@ -46,14 +46,14 @@
 
 ## Results
 
-Dev split, routing by type with Haiku, 18 documents × 3 runs, recorded live on 2026-11-28 ([report](../../evals/triage-dev.md)):
+Dev split, routing by type with Haiku, 18 documents × 3 runs, recorded live on 2026-11-28 after the disguised hybrids were added ([report](../../evals/triage-dev.md)):
 
 - **Overall accuracy:** 100.0% (mean of runs, stdev 0.0%), pooled over 54 case runs.
 - **Per type:** precision and recall are 100.0% for all five types (support: nda 18, msa 9, dpa 9, sow 9, other 9).
 - **Confusion matrix:** diagonal only. No document was given the wrong type.
-- **Clean vs hybrid:** clean 100.0% (45 case runs), hybrid 100.0% (9 case runs).
+- **Clean vs hybrid:** clean 100.0% (39 case runs), hybrid 100.0% (15 case runs). 3 of the 5 hybrids are disguised, one per disguise.
 
-**Upgrade trigger: not fired.** Hybrid accuracy is not below clean accuracy. This rests on 3 hybrid documents whose titles fit their type, on the dev split only, and an answer key a human has not yet reviewed. Disguised hybrids (#37) test it harder.
+**Upgrade trigger: not fired.** Hybrid accuracy is not below clean accuracy, disguised hybrids included. This rests on 5 hybrid documents, 3 of them disguised (one per disguise), on the dev split only, and an answer key a human has not yet reviewed. Every disguise still leaves the primary purpose stated in the opening.
 
 ## Tickets
-#10, #11, #12, #13.
+#10, #11 (with its sub-tickets #31, #32, #33, #34, #35 and #36), #12, #13, #37.

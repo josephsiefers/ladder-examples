@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "dpa",
-    "rationale": "The document's primary purpose is to govern how the Processor handles the Controller's employees' personal data under Article 28 UK GDPR, covering processing details, security, sub-processors, transfers, breach notification, data subject requests, and return or deletion. That makes it a data processing agreement."
+    "rationale": "The document's primary purpose is to govern how the Processor handles the Controller's employees' personal data on the Controller's behalf, as Article 28 UK GDPR requires, covering instructions, security, sub-processors, transfers, breach notification, data subject requests, and return or deletion."
   },
   "usage": {
     "inputTokens": 2202,
     "outputTokens": 109
   },
-  "latencyMs": 1198.342913999997,
-  "recordedAt": "2026-11-28T01:58:07.204Z"
+  "latencyMs": 1173.3606280000004,
+  "recordedAt": "2026-11-28T14:19:20.119Z"
 }

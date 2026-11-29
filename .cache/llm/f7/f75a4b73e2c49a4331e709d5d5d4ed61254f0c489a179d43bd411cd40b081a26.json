@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "other",
-    "rationale": "The document is an employment contract appointing Mara Ellison as Head of Finance Operations and setting salary, hours, pension, holidays, and notice; its primary purpose is an employment relationship, which falls under the 'other' category."
+    "rationale": "The document's primary purpose is to set out the terms of an individual's employment (role, salary, pension, holidays, notice, termination), which is an employment contract and does not fit nda, msa, dpa, or sow."
   },
   "usage": {
     "inputTokens": 2124,
-    "outputTokens": 89
+    "outputTokens": 83
   },
-  "latencyMs": 1165.3158680000006,
-  "recordedAt": "2026-11-28T01:57:55.698Z"
+  "latencyMs": 1256.434314,
+  "recordedAt": "2026-11-28T14:19:09.396Z"
 }

@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "nda",
-    "rationale": "The document is a mutual non-disclosure agreement whose primary purpose is to protect confidential information exchanged between Tidewell and Quillon while they evaluate a possible software integration; most clauses define confidential information and the obligations to keep it secret."
+    "rationale": "The document is titled and structured as a mutual non-disclosure agreement whose primary purpose is protecting confidential information exchanged while the parties evaluate a possible software integration; its clauses are dominated by confidentiality definitions, obligations, exclusions, and return of information."
   },
   "usage": {
     "inputTokens": 3398,
-    "outputTokens": 97
+    "outputTokens": 105
   },
-  "latencyMs": 794.038407,
-  "recordedAt": "2026-11-28T01:57:58.181Z"
+  "latencyMs": 1112.0577790000007,
+  "recordedAt": "2026-11-28T14:19:11.912Z"
 }

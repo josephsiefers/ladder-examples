@@ -20,6 +20,8 @@ const variants = <T extends z.ZodType>(item: T) => z.array(item).min(2);
 const kindSchema = z.object({
   docType: z.enum(DOC_TYPES),
   titles: variants(z.string().min(1)),
+  /** Titles that point to another document type, for a disguised hybrid's misleading title. */
+  misleadingTitles: variants(z.string().min(1)).optional(),
   /** The heading of section 1, which holds the opening. */
   openingHeading: z.string().min(1),
   /** The paragraphs that state the document's primary purpose; gold cites them as evidence. */

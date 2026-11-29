@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "nda",
-    "rationale": "The document is titled and structured as a one-way non-disclosure agreement whose primary purpose is protecting Corvid's confidential information shared with Lantern Ridge for evaluating a possible investment, with most clauses defining confidential information and the obligations to keep it secret."
+    "rationale": "The document is titled and structured as a non-disclosure agreement whose primary purpose is protecting Confidential Information disclosed by Corvid to Lantern Ridge for evaluating a possible minority investment; its core clauses define confidential information and the duties to keep it secret, use it only for the Purpose, and return it."
   },
   "usage": {
     "inputTokens": 3346,
-    "outputTokens": 104
+    "outputTokens": 119
   },
-  "latencyMs": 1160.5342819999996,
-  "recordedAt": "2026-11-28T01:57:54.013Z"
+  "latencyMs": 2003.3851060000002,
+  "recordedAt": "2026-11-28T14:19:08.138Z"
 }

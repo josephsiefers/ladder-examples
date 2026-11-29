@@ -34,13 +34,25 @@
 
 7.1 The employment is subject to a six-month probationary period, which the Company may extend by up to three months, and one week's notice applies on either side during it. Once probation is complete, the Employee shall give three months' notice to resign, and the Company shall give three months' notice, or pay in lieu of notice, to terminate the employment.
 
-## 8. Confidentiality
+## 8. Confidentiality and Non-Disclosure
 
-8.1 Each party shall treat as confidential all information it receives from the other about the other's business, customers, finances, staff and technology ("Confidential Information"), whether disclosed before or after the date of this agreement.
+8.1 For the purposes of this clause, "Confidential Information" means any information, however recorded or conveyed, that a party (the "Disclosing Party") or its representatives disclose to the other party (the "Receiving Party") in connection with this agreement, whether before or after its date, and that is marked confidential or would reasonably be regarded as confidential. It includes trade secrets, commercial and financial information, customer and supplier lists, prices, business plans, technical data and personal information, and the fact and content of the discussions between the parties.
 
-8.2 Neither party shall use the other's Confidential Information except for the purposes of this agreement, nor disclose it to any person other than its own officers, employees and professional advisers who need to know it for those purposes and who are told of its confidential nature.
+8.2 The Receiving Party undertakes to hold the Disclosing Party's Confidential Information in confidence, to use it solely for the purposes of this agreement, and not to disclose it to any person except as this clause permits. It shall not make copies of the Confidential Information beyond those reasonably needed for those purposes, and every copy it makes is the Disclosing Party's property.
 
-8.3 This clause does not cover information already lawfully in the public domain, or a disclosure required by law, and it survives the end of this agreement for three years.
+8.3 The Receiving Party may share Confidential Information with its officers, employees, insurers, auditors and legal and financial advisers, but only to the extent each of them needs it for the purposes of this agreement and only after informing each of its confidential nature. The Receiving Party shall procure that each such person keeps the information confidential on terms equivalent to this clause, and shall be liable to the Disclosing Party for any breach of those terms by any of them.
+
+8.4 The Receiving Party shall apply security measures to the Confidential Information that are no less protective than those it applies to its own most sensitive information, and that are at least reasonable in the circumstances. If it learns of any loss of, or unauthorised access to, the Confidential Information, it shall notify the Disclosing Party without delay, take all reasonable steps to limit the harm, and cooperate with the Disclosing Party in any action it takes to recover the information.
+
+8.5 None of these restrictions applies to information that is or becomes public knowledge through no fault of the Receiving Party, that the Receiving Party already held without any obligation of confidence before it was disclosed, that the Receiving Party lawfully obtains from a third party who owes no duty of confidence in respect of it, or that the Receiving Party develops independently of the Confidential Information, as its contemporaneous records show.
+
+8.6 If the Receiving Party is required by law, by order of a court or by the rules of any regulatory authority or stock exchange to disclose any Confidential Information, it may do so. Where lawful, it shall notify the Disclosing Party of the requirement before making the disclosure, give the Disclosing Party a reasonable opportunity to seek a protective order or other remedy, and disclose no more than it is required to disclose.
+
+8.7 Within ten business days of a written request from the Disclosing Party, and in any event on the termination of this agreement, the Receiving Party shall return to the Disclosing Party, or securely destroy, every document and record containing Confidential Information, erase all electronic copies so far as it is technically possible, and certify in writing that it has complied with this paragraph. Any copy that it must keep by law stays confidential.
+
+8.8 The parties agree that a breach of this clause could cause the Disclosing Party irreparable harm for which damages would not be an adequate remedy, and that the Disclosing Party may apply for injunctive relief or specific performance to restrain any breach or threatened breach, in addition to any other right or remedy it has. Nothing in this agreement transfers to the Receiving Party any right or interest in the Confidential Information.
+
+8.9 This clause survives the termination or expiry of this agreement and continues to bind each party for a period of five years after that date, except that its obligations in respect of trade secrets continue without limit of time.
 
 ## 9. Termination and Company Property
 

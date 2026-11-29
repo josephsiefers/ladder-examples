@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "nda",
-    "rationale": "The document is titled a Mutual Non-Disclosure Agreement and its primary purpose is to protect confidential information exchanged between Hartwell and Prairie Rose while they evaluate a possible seed field trial; most clauses define confidential information and the obligations to keep it secret, with the non-solicitation and non-compete terms being secondary add-ons."
+    "rationale": "The document is titled and structured as a mutual non-disclosure agreement; its primary purpose is to protect confidential information exchanged between Hartwell and Prairie Rose while they evaluate a possible seed field trial, with most clauses defining confidential information and the obligations to keep it secret. The non-solicitation and non-compete clauses are ancillary and do not change the type."
   },
   "usage": {
     "inputTokens": 3764,
-    "outputTokens": 132
+    "outputTokens": 137
   },
-  "latencyMs": 1159.9242800000002,
-  "recordedAt": "2026-11-28T01:57:52.851Z"
+  "latencyMs": 1025.5236380000001,
+  "recordedAt": "2026-11-28T14:19:07.110Z"
 }

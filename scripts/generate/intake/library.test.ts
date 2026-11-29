@@ -49,6 +49,7 @@ describe("loadIntakeLibrary", () => {
     );
     expect(types).toEqual({
       "confidentiality-section": "nda section",
+      "confidentiality-terms": "nda section",
       "dpa-schedule": "dpa schedule",
       "ip-section": "msa section",
       "non-solicitation-section": "other section",

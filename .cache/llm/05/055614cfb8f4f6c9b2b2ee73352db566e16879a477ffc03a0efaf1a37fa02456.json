@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information Veridian discloses to Saltmarsh for a possible fraud-scoring pilot, and most clauses define confidential information and the obligations to keep it secret. Its title is 'Non-Disclosure Agreement', consistent with that purpose."
+    "rationale": "The document is titled and structured as a non-disclosure agreement, and its primary purpose is to protect Veridian's confidential information disclosed to Saltmarsh for a possible fraud-scoring pilot, with most clauses defining confidential information and the obligations to keep it secret."
   },
   "usage": {
     "inputTokens": 3491,
-    "outputTokens": 113
+    "outputTokens": 107
   },
-  "latencyMs": 1502.4428669999998,
-  "recordedAt": "2026-11-28T01:58:05.127Z"
+  "latencyMs": 1698.6997249999986,
+  "recordedAt": "2026-11-28T14:19:18.933Z"
 }

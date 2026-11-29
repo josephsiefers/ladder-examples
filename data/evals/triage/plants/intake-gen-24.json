@@ -3,7 +3,7 @@
   "split": "dev",
   "seed": 2168,
   "docType": "other",
-  "ambiguity": "clean",
+  "ambiguity": "hybrid",
   "base": {
     "source": "library",
     "kind": "settlement-letter",
@@ -18,5 +18,8 @@
       }
     ]
   },
-  "ingredients": []
+  "ingredients": [
+    "confidentiality-terms"
+  ],
+  "disguise": "dominant-ingredient"
 }

@@ -32,12 +32,12 @@
   },
   "value": {
     "docType": "sow",
-    "rationale": "The document's primary purpose is to order one specific project, the warehouse management system implementation, under the existing master services agreement, setting out its scope, deliverables, milestones, acceptance and fixed fees."
+    "rationale": "The document's primary purpose is to order one specific project, the warehouse management system implementation, under the existing master services agreement, setting out its scope, deliverables, milestones, acceptance and fixed-price fees."
   },
   "usage": {
     "inputTokens": 2131,
-    "outputTokens": 81
+    "outputTokens": 83
   },
-  "latencyMs": 1070.5018119999986,
-  "recordedAt": "2026-11-28T01:58:04.385Z"
+  "latencyMs": 1092.9024799999988,
+  "recordedAt": "2026-11-28T14:19:18.231Z"
 }
