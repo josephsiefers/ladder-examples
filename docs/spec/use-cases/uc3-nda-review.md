@@ -196,7 +196,7 @@ For each indemnity and LoL needs-action case, the report also shows its **hit co
 
 ## Upgrade triggers
 
-- **Voting (UC3b):** fires if **any** planted indemnity or LoL needs-action case is missed in **any** of the 3 dev runs. The k/3 breakdown shows which misses voting can fix.
+- **Voting (UC3b):** fires if **any** planted indemnity or LoL needs-action case is missed in **any** of the 3 dev runs. The k/3 breakdown shows which misses voting can fix. If it doesn't fire, UC3b isn't built (see Future work).
 - **Confirm-missing step:** fires if the false-missing rate on dev hidden-clause plants is above zero (mean of 3 runs). It would be its own LLM step after the gate ("does anything here function as an indemnity?"), so the gate stays pure code.
 
 ## Interfaces
@@ -209,6 +209,10 @@ For each indemnity and LoL needs-action case, the report also shows its **hit co
 - **A global in-flight cap in `core/llm`** (default 8, configurable). The eval runner's case concurrency (4) times 15 parallel checks would otherwise put about 60 calls in flight.
 - **`wordDiff` in `src/core`**, wrapping the `diff` package, used by the use case and the review sheet.
 - **The clause-type list in `src/core`**, read by the use case and the generator.
+
+## Future work
+
+- **UC3b, if its voting trigger doesn't fire:** both voting and the strawman baseline. Their tickets are closed as `wontfix`, and the dev eval's results say why.
 
 ## Tickets
 
