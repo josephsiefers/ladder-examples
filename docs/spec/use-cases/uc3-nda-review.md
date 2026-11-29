@@ -194,6 +194,10 @@ The chain is evaluated step by step; gold for each step follows from the plant s
 
 For each indemnity and LoL needs-action case, the report also shows its **hit count across runs (k/3)**. Misses are split into **inconsistent** (1–2 of 3) and **consistent** (0 of 3).
 
+### Final test run
+
+The test split runs **once**, live with 3 runs. It runs after the dev eval has settled the upgrade triggers, and after voting has either been built or become future work. It covers the single check, plus voting if it was built. Prompts and design don't change afterwards. The strawman baseline runs on dev only, because it is a demo and not a candidate design.
+
 ## Upgrade triggers
 
 - **Voting (UC3b):** fires if **any** planted indemnity or LoL needs-action case is missed in **any** of the 3 dev runs. The k/3 breakdown shows which misses voting can fix. If it doesn't fire, UC3b isn't built (see Future work).
@@ -216,4 +220,4 @@ For each indemnity and LoL needs-action case, the report also shows its **hit co
 
 ## Tickets
 
-Parent: [#49](https://github.com/josephsiefers/ladder-examples/issues/49). Tickets are not yet written; they will be sliced from this spec as sub-issues of #49.
+Parent: [#49](https://github.com/josephsiefers/ladder-examples/issues/49). Tickets are its sub-issues, with native blocking links.
