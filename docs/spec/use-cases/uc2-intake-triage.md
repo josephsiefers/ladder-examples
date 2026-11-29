@@ -53,7 +53,7 @@ Dev split, routing by type with Haiku, 18 documents × 3 runs, recorded live on 
 - **Confusion matrix:** diagonal only. No document was given the wrong type.
 - **Clean vs hybrid:** clean 100.0% (39 case runs), hybrid 100.0% (15 case runs). 3 of the 5 hybrids are disguised, one per disguise.
 
-**Upgrade trigger: not fired.** Hybrid accuracy is not below clean accuracy, disguised hybrids included. This rests on 5 hybrid documents, one per disguise, on the dev split only, and an answer key a human has not yet reviewed. Every disguise still leaves the primary purpose stated in the opening.
+**Upgrade trigger: not fired.** Hybrid accuracy is not below clean accuracy, disguised hybrids included. This rests on 5 hybrid documents, 3 of them disguised (one per disguise), on the dev split only, and an answer key a human has not yet reviewed. Every disguise still leaves the primary purpose stated in the opening.
 
 ## Tickets
 #10, #11 (with its sub-tickets #31, #32, #33, #34, #35 and #36), #12, #13, #37.
