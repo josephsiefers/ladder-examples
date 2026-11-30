@@ -4,9 +4,9 @@ GitHub Actions runs three tasks on this repo. The owner merges every PR by hand.
 
 | Task | Trigger | What a run does | Next |
 | --- | --- | --- | --- |
-| Implementer (`.github/workflows/implement.yml`) | The owner adds `ready-for-agent` to a ticket | If a run already has the ticket, a PR is already open, or a blocker isn't closed, comments and stops. Otherwise builds the ticket on `agent/issue-<n>` to the Definition of done and opens a draft PR, adding the run's peak context and `Closes #<n>` to its body. If it can't, it comments on the ticket and labels it `ready-for-human`. | The PR starts the checks and a review |
+| Implementer (`.github/workflows/implement.yml`) | The owner adds `ready-for-agent` to a ticket | If a run already has the ticket, a PR is already open, or a blocker isn't closed, comments and stops. Otherwise builds the ticket on `agent/issue-<n>` to the Definition of done and opens a draft PR, adding the run's peak context and `Closes #<n>` to its body. If it can't, it comments on the ticket and labels it `ready-for-human`. If it hands back, nothing is pushed, but its commits are saved (see [Recovering a hand-back's commits](#recovering-a-hand-backs-commits)). | The PR starts the checks and a review |
 | Automated review (`.github/workflows/review.yml`, which calls `review-pr.yml`) | A PR opens, or the owner adds `agent-review` | Runs the code-review skill against the tickets the PR closes, checking the PR body's claims against the diff. Posts a comment-only review and labels the PR `review-passed` or `review-failed`. A pass marks a draft PR ready. A failure on a PR labelled `agent-fix-tried` also adds `ready-for-human`. | A failure on an `agent/issue-*` PR starts a fix run. Otherwise nothing: the owner merges, or pushes fixes and adds `agent-review` |
-| Fix (`.github/workflows/fix.yml`) | A `review` run completes (`workflow_run`). It goes on only for a run that succeeded, on this repo's `agent/issue-*` branch, with an open PR and a `fail` verdict; any other run is skipped without a comment | Refuses, with a comment, if a run is already working on the PR, the PR has had its fix attempt (`agent-fix-tried`, which also adds `ready-for-human`), or its head moved since the review (also `ready-for-human`). Otherwise labels the PR `agent-working` and `agent-fix-tried`, weighs each finding against the spec and fixes it on the PR branch, pushes fast-forward only, and appends an "Acting on the review" section to the PR body. A finding that needs the owner, or a refused push, becomes a comment and `ready-for-human`, and nothing is pushed. | A review of the new head, inside the same run. A second failure stops at `ready-for-human` |
+| Fix (`.github/workflows/fix.yml`) | A `review` run completes (`workflow_run`). It goes on only for a run that succeeded, on this repo's `agent/issue-*` branch, with an open PR and a `fail` verdict; any other run is skipped without a comment | Refuses, with a comment, if a run is already working on the PR, the PR has had its fix attempt (`agent-fix-tried`, which also adds `ready-for-human`), or its head moved since the review (also `ready-for-human`). Otherwise labels the PR `agent-working` and `agent-fix-tried`, weighs each finding against the spec and fixes it on the PR branch, pushes fast-forward only, and appends an "Acting on the review" section to the PR body. A finding that needs the owner, or a refused push, becomes a comment and `ready-for-human`, and nothing is pushed. A hand-back's commits are saved, as in the implementer. | A review of the new head, inside the same run. A second failure stops at `ready-for-human` |
 
 The automated checks (`.github/workflows/checks.yml`) run on every PR, and branch protection requires them on `master`.
 
@@ -21,6 +21,14 @@ The automated checks (`.github/workflows/checks.yml`) run on every PR, and branc
 3. Fix the cause, then give the owner the retry that fits. Retrying is the owner's call.
    - **Re-run** (`gh run rerun <run-id> --failed`): when a fix run's claim job failed before it labelled the PR, the PR's head hasn't moved, and the fix changed no file on `master`. It reuses the failed review. Remove `ready-for-human` from the PR first. A re-run uses the original run's commit, so it doesn't pick up later changes to the workflow or `.github/factory/`.
    - **Start a new run**, with the retry step in the failure comment: every other case. It uses `master`'s current files, and a build run claims its ticket or PR again. A re-run of a later job would skip the claim, so it would run without `agent-working`.
+
+## Recovering a hand-back's commits
+
+When a build or fix run hands back with `blocked.md`, its commits are saved in the run's `outcome` artifact, as `commits.bundle`, but not pushed. Uncommitted changes aren't saved; the build job's log has a warning that lists them. If there is a bundle, the publish job ends its comment with the commands to recover the commits (`.github/factory/recovery.sh`). They fetch the commits into a local branch, `handback/issue-<n>`, and never overwrite existing work there.
+
+- The artifact expires, so recover commits you want to keep before then.
+- The commits haven't been reviewed. Review them before you check out the branch or run anything from it.
+- Recovering them doesn't start a new run or continue the old one.
 
 ## Rules
 
@@ -41,7 +49,7 @@ The Definition of done caps a ticket at one session (~150k tokens of context), b
 - **~100k:** "Context is at Nk of ~150k. If the rest of the ticket won't fit, stop now and write `blocked.md`."
 - **150k:** "Context is at Nk, over the ~150k budget. Stop now and write `blocked.md`."
 
-A run that stops for the budget writes a short `blocked.md`: what it built, and what of the ticket remains. It spends no tokens proposing a split; the owner splits the remainder with `/to-tickets` in a fresh session. The run's commits are not pushed.
+A run that stops for the budget writes a short `blocked.md`: what it built, and what of the ticket remains. It spends no tokens proposing a split; the owner splits the remainder with `/to-tickets` in a fresh session. The run's commits are saved in its artifact but not pushed.
 
 The check never breaks a run: a transcript or input it can't read means no notice, and it always exits 0. The hook runs it with `--once-per-session`, which records the notices given in `$TMPDIR/ladder-context-check/<session id>.json`. Run without the flag, as in the demo, it gives a due notice every time. It stays silent for tool calls inside a subagent (the hook input has `agent_id`). Claude Code writes a subagent's messages to their own file, `<session id>/subagents/agent-<id>.jsonl`, so the session file the hook reads holds only the main thread. Its fixtures (`scripts/fixtures/context/`) follow that session file, checked against live sessions. The session file differs from the workflow's `stream-json` output, where subagent messages are marked by `parent_tool_use_id` instead.
 

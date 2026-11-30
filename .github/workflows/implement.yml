@@ -3,8 +3,11 @@
 #
 # Three jobs, so the runner that runs Claude never holds the factory's GitHub token:
 #   claim    token, code from master only: labels, guards, the ticket → artifact
-#   build    no token: Claude builds the ticket → its commits as a git bundle, plus the PR text
-#   publish  token, a fresh runner, code from master only: pushes the bundle and opens the PR
+#   build    no token: Claude builds the ticket → its commits as a git bundle, plus the PR text or
+#            blocked.md
+#   publish  token, a fresh runner, code from master only: pushes the bundle and opens the PR, or
+#            comments blocked.md. A hand-back's commits are saved in the run's artifact but not
+#            pushed, and the comment ends with the commands to recover them.
 # `publish` reads only text and a git bundle from `build`, and runs nothing from it. A bundle that
 # touches `.github/workflows/` is refused at push, because the token has no Workflows permission.
 #
@@ -194,7 +197,13 @@ jobs:
         if: needs.build.result == 'success'
         run: |
           if [ -f "$OUT/blocked.md" ]; then
-            gh issue comment "$ISSUE" --body-file "$OUT/blocked.md"
+            # Nothing is pushed. The recovery commands are added here, so they don't depend on
+            # what Claude wrote.
+            {
+              cat "$OUT/blocked.md"
+              bash .github/factory/recovery.sh "$OUT" "$BRANCH"
+            } > "$RUNNER_TEMP/comment.md"
+            gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
             gh issue edit "$ISSUE" --add-label ready-for-human
             exit 0
           fi
