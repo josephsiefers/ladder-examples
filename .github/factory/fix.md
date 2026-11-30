@@ -43,4 +43,4 @@ Write only `${OUT_DIR}/blocked.md`, and stop, when a finding needs the owner's d
 - you disagree with the review. Say why, citing the spec or the ticket;
 - a context notice says you are near or over the Definition of done's ~150k-token limit, and the rest won't fit (act on the notice: it tells you when to stop).
 
-`blocked.md` becomes a comment on the PR, addressed to its owner. Say what you did about each finding, what is blocking, and the decision you need. None of your commits are pushed.
+`blocked.md` becomes a comment on the PR, addressed to its owner. Say what you did about each finding, what is blocking, and the decision you need. Leave out retry steps (where to answer, what to re-run, which labels to change): the workflow adds them after your text. None of your commits are pushed.

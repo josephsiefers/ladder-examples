@@ -7,7 +7,7 @@
 #   build      no token: Claude acts on the review → its new commits as a git bundle, plus the
 #              PR body addendum, or blocked.md
 #   publish    token, a fresh runner, code from master only: pushes the bundle fast-forward only,
-#              appends the addendum to the PR body, or comments blocked.md
+#              appends the addendum to the PR body, or comments blocked.md and the retry steps
 #   re-review  `review-pr.yml`, on the new head. A failure there adds `ready-for-human`.
 #
 # It starts on `workflow_run`, not a label: the factory's token is the owner's, so a workflow can't
@@ -267,7 +267,16 @@ jobs:
         if: needs.build.result == 'success'
         run: |
           if [ -f "$OUT/blocked.md" ]; then
-            gh pr comment "$PR" --body-file "$OUT/blocked.md"
+            # The retry steps are added here, so they don't depend on what Claude writes.
+            {
+              cat "$OUT/blocked.md"
+              printf '%s\n' '' '' \
+                '## To retry' '' \
+                "1. Answer the decision in the ticket's body or in a comment on the ticket, not here. Runs don't read comments on the PR." \
+                '2. Remove `agent-fix-tried` and `ready-for-human` from the PR.' \
+                '3. Add `agent-review` to the PR. If that review fails, a new fix run starts. If it passes, no fix is needed.'
+            } > "$RUNNER_TEMP/comment.md"
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
             gh pr edit "$PR" --add-label ready-for-human
             exit 0
           fi
@@ -284,7 +293,12 @@ jobs:
           # after the review are never overwritten. No npm ci ran here, so no hooks are installed;
           # hooksPath makes sure none run.
           if ! git -c core.hooksPath=/dev/null push "$remote" "refs/heads/fix:refs/heads/$BRANCH"; then
-            gh pr comment "$PR" --body "The fix run's push was refused, so nothing was pushed: $RUN_URL. Either the branch moved since the review (\`${REVIEWED_SHA:0:7}\`), or the fix touches \`.github/workflows/\`, which the factory's token can't push."
+            printf '%s\n' \
+              "The fix run's push was refused, so nothing was pushed: $RUN_URL. Git's error says which cause it was: \`gh run view $GITHUB_RUN_ID --log\`, in the publish job. What to do for each:" '' \
+              "- **The branch moved** since the review (\`${REVIEWED_SHA:0:7}\`): remove \`agent-fix-tried\` and \`ready-for-human\` from the PR, then add \`agent-review\` to review the new head." \
+              "- **The fix touches \`.github/workflows/\`**, which the factory's token can't push: don't retry, because the push would be refused again. Make that change in a local session." \
+              > "$RUNNER_TEMP/comment.md"
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
             gh pr edit "$PR" --add-label ready-for-human
             exit 0
           fi
