@@ -64,6 +64,40 @@ describe("the firm's NDA playbook", () => {
     expect(named).toEqual([]);
   });
 
+  describe("reads UC1's standard variants as standard", () => {
+    it("lets the indemnity cover costs and expenses, and only legal fees beyond reasonable deviate", () => {
+      const entry = playbook.indemnity;
+
+      // standard-breach: "all losses, damages, costs and expenses, including reasonable legal fees".
+      expect(entry.standardPosition).toContain(
+        "costs and expenses, including reasonable legal fees",
+      );
+      expect(entry.limit).not.toContain("costs beyond reasonable costs");
+      expect(entry.limit).toContain("legal fees beyond reasonable legal fees");
+    });
+
+    it("lets compelled disclosure follow a request or requirement made by legal process", () => {
+      const entry = playbook["compelled-disclosure"];
+
+      // standard-protective-order: "requested or required by legal process", with assistance.
+      expect(entry.standardPosition).toContain("requested or required by legal process");
+      expect(entry.limit).not.toContain("Disclosure must be limited to what");
+      expect(entry.limit).toContain("outside legal process");
+    });
+
+    it("lets the prior-possession exclusion be framed as a non-confidential basis", () => {
+      // standard-burden: "available to the Receiving Party on a non-confidential basis".
+      expect(playbook.exclusions.standardPosition).toContain("on a non-confidential basis");
+    });
+
+    it("puts a 12-month non-solicitation in the fallback band only", () => {
+      const entry = playbook["non-solicitation"];
+
+      expect(entry.fallbackPosition).toContain("up to 12 months");
+      expect(entry.limit).toContain("more than 12 and up to 24 months");
+    });
+  });
+
   describe("term & survival", () => {
     const entry = playbook["term-and-survival"];
 
