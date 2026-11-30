@@ -136,7 +136,7 @@ jobs:
           # implement-settings.json, so auto mode's classifier judges each call. Agent lets Claude
           # hand work to subagents, whose context doesn't count toward the session budget. The
           # prompts send web lookups to one; Claude still decides when to use one for anything else.
-          # It is on the allow list, so the classifier doesn't judge it.
+          # Agent is on the allow list, so the classifier doesn't judge it.
           # --permission-mode auto: a classifier judges each call the settings' allow and deny rules
           # don't decide, instead of refusing it. The deny rules still hold.
           claude -p "$prompt" \
