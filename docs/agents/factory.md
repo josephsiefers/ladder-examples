@@ -24,7 +24,7 @@ The automated checks (`.github/workflows/checks.yml`) run on every PR, and branc
 
 ## When a fix run hands a PR back
 
-The run itself succeeded, so there is nothing to re-run: the PR has `agent-fix-tried`, and a re-run's claim would refuse it. The publish job writes these steps into its comment, so they don't depend on what Claude writes. Every step is the owner's.
+This covers a fix run that wrote `blocked.md` or had its push refused. The run itself succeeded, so don't re-run it: the PR has `agent-fix-tried`, and a re-run's claim would refuse it. The publish job writes these steps into its comment, so they don't depend on what Claude writes. Answering and changing the labels are the owner's to do.
 
 - **It wrote `blocked.md`:**
   1. Answer the decision in the ticket's body or in a comment on the ticket. Runs don't read comments on the PR.
