@@ -69,6 +69,7 @@ Future use cases record their discovery card, justification sentence, and **open
 | Tests | `vitest` | Colocated `*.test.ts` |
 | Formatting | Biome | Formatter + import sorting only; Biome's linter is off |
 | Linting | Oxlint | All lint rules live here |
+| Workflow and shell linting | actionlint, shellcheck | Run only in `checks.yml`, pinned by checksum |
 | Boundaries | dependency-cruiser | Rules below |
 | Mutation | StrykerJS | Vitest runner + TypeScript checker; break threshold 70%; `prompts.ts`, the CLI entry, script entry blocks (disabled by comment), tests and fixtures excluded |
 | Hooks | Husky + lint-staged | Pre-commit runs no tests |

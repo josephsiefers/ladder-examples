@@ -136,7 +136,7 @@ jobs:
           PR: ${{ steps.gate.outputs.pr }}
           CLAIMED: ${{ steps.claim.outputs.claimed }}
         run: |
-          gh pr comment "$PR" --body "The fix run failed before it started: $RUN_URL. To retry, remove \`agent-fix-tried\` if the PR has it, then add \`agent-review\`."
+          gh pr comment "$PR" --body "The fix run failed before it started: $RUN_URL. Read the error first: \`gh run view $GITHUB_RUN_ID --log-failed\`. Retry once its cause is fixed, or if it was temporary: remove \`agent-fix-tried\` if the PR has it, then add \`agent-review\`."
           gh pr edit "$PR" --add-label ready-for-human
           [ "$CLAIMED" != true ] || gh pr edit "$PR" --remove-label agent-working
 
@@ -298,7 +298,7 @@ jobs:
       - name: Hand the PR back after a failure
         if: failure() || needs.build.result != 'success'
         run: |
-          gh pr comment "$PR" --body "The fix run failed: $RUN_URL. Its transcript is attached to the run. To retry, remove \`agent-fix-tried\`, then add \`agent-review\`."
+          gh pr comment "$PR" --body "The fix run failed: $RUN_URL. Its transcript is attached to the run. Read the error first: \`gh run view $GITHUB_RUN_ID --log-failed\`. Retry once its cause is fixed, or if it was temporary: remove \`agent-fix-tried\`, then add \`agent-review\`."
           gh pr edit "$PR" --add-label ready-for-human
 
       - name: Release the PR

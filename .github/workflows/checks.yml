@@ -31,4 +31,27 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run depcruise
+      - name: Install actionlint and shellcheck, pinned by checksum
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          SHELLCHECK_VERSION: 0.11.0
+          SHELLCHECK_SHA256: b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6
+        run: |
+          mkdir -p "$RUNNER_TEMP/lint/bin"
+          cd "$RUNNER_TEMP/lint"
+          curl -fsSL -o actionlint.tar.gz \
+            "https://github.com/rhysd/actionlint/releases/download/v$ACTIONLINT_VERSION/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o shellcheck.tar.gz \
+            "https://github.com/koalaman/shellcheck/releases/download/v$SHELLCHECK_VERSION/shellcheck-v$SHELLCHECK_VERSION.linux.x86_64.tar.gz"
+          echo "$ACTIONLINT_SHA256  actionlint.tar.gz" | sha256sum --check
+          echo "$SHELLCHECK_SHA256  shellcheck.tar.gz" | sha256sum --check
+          tar -xzf actionlint.tar.gz -C bin actionlint
+          tar -xzf shellcheck.tar.gz -C bin --strip-components=1 "shellcheck-v$SHELLCHECK_VERSION/shellcheck"
+          echo "$RUNNER_TEMP/lint/bin" >> "$GITHUB_PATH"
+      # Also runs shellcheck on the workflows' `run:` scripts.
+      - run: actionlint -color
+      - run: shellcheck .github/factory/*.sh scripts/*.sh
+      # Husky runs the hook with `sh`, and it has no shebang to say so.
+      - run: shellcheck --shell=sh .husky/pre-commit
       - run: npm test

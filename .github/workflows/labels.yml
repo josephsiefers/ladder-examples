@@ -1,0 +1,42 @@
+# Creates the factory's labels on GitHub when a change to their list reaches master, so a workflow
+# never uses a label the repo doesn't have. The owner can also run it by hand, on master.
+#
+# It runs master's code only, and needs no factory token: GITHUB_TOKEN can write labels.
+
+name: labels
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/factory/labels.sh
+      - .github/workflows/labels.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labels
+  cancel-in-progress: false
+
+jobs:
+  labels:
+    # A run by hand can pick any branch.
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/factory
+          persist-credentials: false
+
+      - name: Create or update the labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash .github/factory/labels.sh

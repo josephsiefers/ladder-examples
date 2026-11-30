@@ -73,4 +73,4 @@ The `typescript6` alias also installs a `tsc`, and npm linked it over TypeScript
 
 ## Software factory
 
-GitHub Actions runs an implementer task (`ready-for-agent` on a ticket) and an automated review task (a PR opens, or `agent-review` on it). Only the owner adds those two labels; a run never does. See `docs/agents/factory.md`.
+Before changing `.github/`, changing a factory label or handling a failed factory run, read `docs/agents/factory.md`. Only the owner adds `ready-for-agent` and `agent-review`.

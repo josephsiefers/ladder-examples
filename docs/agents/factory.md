@@ -10,6 +10,18 @@ GitHub Actions runs three tasks on this repo. The owner merges every PR by hand.
 
 The automated checks (`.github/workflows/checks.yml`) run on every PR, and branch protection requires them on `master`.
 
+## Labels
+
+`.github/factory/labels.sh` is the one list of the factory's labels. When a change to it reaches `master`, `.github/workflows/labels.yml` creates or updates them on GitHub; the owner can also run that workflow by hand. It never deletes a label. A run that adds a label the repo doesn't have fails, so `scripts/factory-labels.test.ts` fails when a workflow uses a label that isn't in the list.
+
+## When a run fails
+
+1. Read the error: `gh run view <run-id> --log-failed`. The failure comment has the run's ID.
+2. Look for the same error in that workflow's earlier failures: `gh run list --workflow <file> --status failure`. If it's there, look for the cause in the factory or its GitHub setup (labels, secrets, permissions) before the PR or ticket.
+3. Fix the cause, then give the owner the retry that fits. Retrying is the owner's call.
+   - **Re-run** (`gh run rerun <run-id> --failed`): when a fix run's claim job failed before it labelled the PR, the PR's head hasn't moved, and the fix changed no file on `master`. It reuses the failed review. Remove `ready-for-human` from the PR first. A re-run uses the original run's commit, so it doesn't pick up later changes to the workflow or `.github/factory/`.
+   - **Start a new run**, with the retry step in the failure comment: every other case. It uses `master`'s current files, and a build run claims its ticket or PR again. A re-run of a later job would skip the claim, so it would run without `agent-working`.
+
 ## Rules
 
 - **Only the owner adds trigger labels** (`ready-for-agent`, `agent-review`). The factory's GitHub token is the owner's, so a workflow can't tell the owner from the factory. Runs only remove trigger labels, or add labels that start nothing: `agent-working`, `agent-fix-tried`, `ready-for-human`, `review-passed`, `review-failed`.
@@ -42,4 +54,4 @@ The check never breaks a run: a transcript or input it can't read means no notic
 
 The Claude job does hold `CLAUDE_CODE_OAUTH_TOKEN` and, in the implementer, `ANTHROPIC_API_KEY`. The fix's Claude job holds only `CLAUDE_CODE_OAUTH_TOKEN`; its claim job's `GITHUB_TOKEN` gets `actions: read`, to download the review run's artifact. In the implementer, code Claude writes and runs (an npm script, a test) can read both. Denying Claude `.envrc` stops casual exposure, not a determined injection. The network is open, and the auto-mode classifier blocks sending secrets out, but it is a model's judgement, not a guarantee. The review runs no code and has no web tools; its one way out is the review text, which is posted on the PR. Treat both as keys you can revoke and replace; the GitHub token is the one kept out of reach.
 
-Set them, the labels and branch protection with `scripts/setup-factory.sh`. To rotate one token, re-run it and press Enter through the stages you don't need.
+Set them and branch protection with `scripts/setup-factory.sh`, which also creates the labels. To rotate one token, re-run it and press Enter through the stages you don't need.
