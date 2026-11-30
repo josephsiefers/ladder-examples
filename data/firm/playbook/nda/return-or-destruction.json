@@ -1,0 +1,10 @@
+{
+  "standardPosition": "On the Disclosing Party's request, on the expiry or termination of the Agreement, or both, the Receiving Party promptly returns or destroys the Confidential Information and, if asked, confirms or certifies in writing that it has done so. It may keep copies that law or regulation requires it to keep, or that are held in automatic electronic back-up systems, provided that they remain subject to the Agreement.",
+  "fallbackPosition": "The standard position, plus the right to keep one archival copy for the sole purpose of checking compliance with the Agreement, or a period of up to 30 days to return or destroy instead of promptly.",
+  "limit": "The Receiving Party must have a duty to return or destroy the Confidential Information on request or when the Agreement ends, and anything it keeps must stay confidential. Broader rights to keep copies (for example for internal record keeping) that stay confidential deviate but are within the limit. No duty to return or destroy, or a right to keep Confidential Information free of the confidentiality obligations or for the Receiving Party's general use, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "On the written request of the Disclosing Party, the Receiving Party shall promptly return or destroy all documents and materials containing Confidential Information and, if requested, confirm in writing that it has done so.",
+    "The Receiving Party may keep copies that it is required to keep by law or regulation, or that are held in automatic electronic back-up systems, provided that they remain subject to this Agreement."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "standardPosition": "The Receiving Party may use Confidential Information only for the Purpose, or only to the extent necessary for the Purpose. Further restrictions on use are also standard, such as not using the information to the Disclosing Party's detriment, or not reverse engineering samples, prototypes or software except as the Purpose requires.",
+  "fallbackPosition": "Use for the Purpose and for the Receiving Party's internal evaluation of whether to enter into a further transaction with the Disclosing Party connected with the Purpose.",
+  "limit": "Use must stay tied to the Purpose or to the relationship between the parties. Use for purposes connected with the Purpose but wider than evaluating it (for example any dealings between the parties) deviates but is within the limit. Permission to use Confidential Information for any purpose, for the Receiving Party's general business, to develop competing products or services, or with no restriction on use at all, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "The Receiving Party shall use the Confidential Information only for the Purpose and for no other purpose."
+  ]
+}

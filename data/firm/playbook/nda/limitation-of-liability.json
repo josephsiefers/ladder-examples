@@ -1,0 +1,10 @@
+{
+  "standardPosition": "Neither party is liable to the other for indirect, special or consequential loss, and the exclusion may extend to loss of profit, revenue or goodwill. Liability for a breach of confidentiality, or for an unauthorised disclosure of Confidential Information, is not limited, and there is no cap on liability for direct loss. Stating that liability for fraud, for death or personal injury caused by negligence, or that cannot be limited by law is never limited, is also standard.",
+  "fallbackPosition": "A cap on each party's total liability, including for breach of confidentiality, of not less than £1,000,000, that applies equally to both parties, with liability for fraud and for deliberate breach uncapped.",
+  "limit": "Any cap must apply equally to both parties, must be at least £250,000 for breach of confidentiality, and must never limit liability for fraud or deliberate breach. A mutual cap of £250,000 or more but less than £1,000,000, or an exclusion of indirect loss that also covers breach of confidentiality, deviates but is within the limit. A cap below £250,000 on liability for breach of confidentiality, a cap or exclusion that protects only one party, an exclusion of all liability for breach of confidentiality, or any limit on liability for fraud, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "Neither party shall be liable to the other under this Agreement for any indirect or consequential loss, or for any loss of profit, revenue or goodwill, save that nothing in this Agreement limits the liability of the Receiving Party for a breach of its obligations of confidentiality.",
+    "Nothing in this Agreement limits or excludes any liability for fraud, for death or personal injury caused by negligence, or for any other liability that cannot be limited or excluded by law."
+  ]
+}

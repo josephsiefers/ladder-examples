@@ -1,0 +1,17 @@
+{
+  "standardPosition": "The Receiving Party's obligations of confidentiality survive the expiry or termination of the Agreement for at least 36 months (three years), or continue indefinitely. Judge the survival period, meaning how long the obligations continue after the Agreement ends, not the Agreement's own term. A longer or indefinite period for trade secrets is also standard, as is a statement that rights and liabilities accrued before expiry or termination are unaffected.",
+  "fallbackPosition": "A survival period of 24 to 35 months after the Agreement ends.",
+  "limit": "A survival period of 12 to 23 months deviates but is within the limit. A survival period shorter than 12 months, or a survival period that is not stated, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "The Receiving Party's obligations of confidentiality survive the expiry or termination of this Agreement for three (3) years.",
+    "The expiry or termination of this Agreement does not affect any rights, remedies, obligations or liabilities of the parties that have accrued before it takes effect."
+  ],
+  "thresholds": {
+    "minimumMonths": {
+      "acceptable": 36,
+      "fallback": 24,
+      "deviates": 12
+    }
+  }
+}

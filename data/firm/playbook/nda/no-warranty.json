@@ -1,0 +1,9 @@
+{
+  "standardPosition": "The Confidential Information is provided as is: the Disclosing Party gives no warranty or representation as to its accuracy, completeness or fitness for any purpose. Excluding the Disclosing Party's liability for the Receiving Party's use of the information, and stating that only a signed definitive agreement can carry representations and warranties, are also standard.",
+  "fallbackPosition": "The standard position plus a warranty by the Disclosing Party that it has the right to disclose the Confidential Information.",
+  "limit": "The Disclosing Party must not take responsibility for the content of the Confidential Information. A warranty that the information is given in good faith, or that the Disclosing Party is not aware of any inaccuracy, deviates but is within the limit. A warranty of its accuracy, completeness or non-infringement, or liability for the Receiving Party's reliance on it, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "All Confidential Information is provided \"as is\". The Disclosing Party gives no warranty or representation, express or implied, as to its accuracy, completeness or fitness for any purpose."
+  ]
+}

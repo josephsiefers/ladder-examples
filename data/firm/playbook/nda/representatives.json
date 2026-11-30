@@ -1,0 +1,10 @@
+{
+  "standardPosition": "The Receiving Party may disclose Confidential Information only to those of its directors, officers, employees, professional advisers and contractors who need to know it for the Purpose. Each of them must be informed of its confidential nature and be bound by obligations of confidentiality no less protective than the Agreement, or the Receiving Party must ensure that they comply with the Agreement as if they were party to it. The Receiving Party is responsible for their acts and omissions, either expressly or through its duty to ensure their compliance. A closed list of adviser types instead of contractors is also standard.",
+  "fallbackPosition": "The standard position extended to the employees and advisers of the Receiving Party's group companies, or to its actual or potential sources of finance, on the same need-to-know and confidentiality conditions.",
+  "limit": "Disclosure must be limited to people who need to know the information for the Purpose, and those people must be bound by, or required to comply with, obligations of confidentiality. Dropping the need-to-know test or the Receiving Party's responsibility for its Representatives deviates but is within the limit. Disclosure to anyone at all, or to people under no obligation of confidentiality, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "The Receiving Party may disclose Confidential Information to its directors, officers, employees, professional advisers and contractors (its \"Representatives\") who need to know it for the Purpose, provided that each of them is informed of its confidential nature and is bound by obligations of confidentiality no less protective than those in this Agreement.",
+    "The Receiving Party is responsible for any act or omission of its Representatives that would be a breach of this Agreement if done by the Receiving Party."
+  ]
+}
