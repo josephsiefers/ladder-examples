@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { jurisdictionsNamed, TIME_WORDS } from "./corpus.fixtures";
-import { CLAUSE_TYPES, loadLibrary, STANDARD_VARIANT } from "./library";
+import { LIBRARY_CLAUSE_TYPES, loadLibrary, STANDARD_VARIANT } from "./library";
 
 const library = await loadLibrary();
 
-const standardBodies = CLAUSE_TYPES.flatMap((type) =>
+const standardBodies = LIBRARY_CLAUSE_TYPES.flatMap((type) =>
   Object.entries(library.clauses[type])
     .filter(([name]) => STANDARD_VARIANT.test(name))
     .flatMap(([name, { paragraphs }]) =>
@@ -14,7 +14,7 @@ const standardBodies = CLAUSE_TYPES.flatMap((type) =>
 
 describe("the clause-variant library", () => {
   it("has 2–3 standard wordings for every clause type", () => {
-    const outOfRange = CLAUSE_TYPES.filter((type) => {
+    const outOfRange = LIBRARY_CLAUSE_TYPES.filter((type) => {
       const count = Object.keys(library.clauses[type]).filter((n) =>
         STANDARD_VARIANT.test(n),
       ).length;

@@ -1,4 +1,5 @@
 // Translation layer over the fake firm's systems (data/firm). Firm data is reached only through here.
+export { CLAUSE_TYPES, type ClauseType } from "./clause-types";
 export {
   type Contract,
   MalformedContractError,

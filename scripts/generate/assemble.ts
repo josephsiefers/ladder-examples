@@ -1,7 +1,7 @@
 import {
-  CLAUSE_TYPES,
-  type ClauseType,
+  LIBRARY_CLAUSE_TYPES,
   type Library,
+  type LibraryClauseType,
   STANDARD_VARIANT,
   type Template,
 } from "./library";
@@ -66,7 +66,7 @@ const MONTH_NAMES = [
 ];
 
 /** The clause that always comes first; the rest are shuffled. */
-const FIRST_CLAUSE: ClauseType = "confidential-information";
+const FIRST_CLAUSE: LibraryClauseType = "confidential-information";
 
 /** Paragraphs from one template, filled from the NDA's values plus `values`. */
 interface Block {
@@ -207,12 +207,12 @@ function draftSections(spec: PlantSpec, library: Library, rng: Rng) {
   const signature = rng.pick(phrasings.signature.standard);
 
   /** Metadata paragraphs that open a clause type's section, before its standard wording. */
-  const planted: Partial<Record<ClauseType, Block[]>> = {
+  const planted: Partial<Record<LibraryClauseType, Block[]>> = {
     "term-and-survival": [term, survival],
     "governing-law-and-jurisdiction": [law],
   };
   const clauses = new Map(
-    CLAUSE_TYPES.map((type) => {
+    LIBRARY_CLAUSE_TYPES.map((type) => {
       const variants = library.clauses[type];
       const name = rng.pick(
         Object.keys(variants)
@@ -231,7 +231,7 @@ function draftSections(spec: PlantSpec, library: Library, rng: Rng) {
   );
   const order = [
     FIRST_CLAUSE,
-    ...rng.shuffle(CLAUSE_TYPES.filter((type) => type !== FIRST_CLAUSE)),
+    ...rng.shuffle(LIBRARY_CLAUSE_TYPES.filter((type) => type !== FIRST_CLAUSE)),
   ];
 
   const sections: DraftSection[] = [
