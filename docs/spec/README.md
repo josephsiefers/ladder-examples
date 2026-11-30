@@ -116,3 +116,4 @@ out/  reports/                  gitignored: firm writes, eval run records, revie
 - One PR per ticket, with `Closes #<n>` in its body. A human squash-merges it into `master`, which closes the issue.
 - The ticket fits one agent session (≤ ~150k tokens of context). If it turns out bigger, stop and comment on the issue with what remains, instead of pushing through.
 - Each ticket's **Demo** commands work exactly as written.
+- A Demo or setup step that can only run after merge gets its own `ready-for-human` ticket, linked from the PR body before merge. The PR keeps its `Closes #<n>`, which is how the automated review finds its spec.

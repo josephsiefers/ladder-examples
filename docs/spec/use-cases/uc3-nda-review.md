@@ -50,6 +50,8 @@ Each entry has:
 | `standardWording` | paragraphs inserted when a required clause is missing |
 | `thresholds` | term & survival and governing law only: structured values the generator derives gold from (see Metadata-driven verdicts). The prompt shows only the prose; a unit test checks that prose and thresholds agree. |
 
+Judge a variant against its whole entry: `standardPosition`, `fallbackPosition` and `limit` must all support the same verdict. After changing one, recheck every variant of that type against all three.
+
 ### Clause map
 
 The first LLM step sees **every** paragraph, including section 1, and returns, for each clause type, the IDs of the paragraphs whose substance is that type. A paragraph may appear under several types, or under none. Code then rejects any ID not in the contract (a schema error).
