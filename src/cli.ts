@@ -36,10 +36,12 @@ import {
   triageAll,
   triageDocument,
 } from "./usecases/02-intake-triage";
+import { type ReviewDeps, renderReview, reviewContract } from "./usecases/03-nda-review";
 
 /** What a command touches outside its own code: each use case's deps, plus the CLI's own. */
 type CommandDeps = SnapshotDeps &
-  TriageDeps & {
+  TriageDeps &
+  ReviewDeps & {
     llmCache: CacheStore;
     evalStore: EvalStore;
     stdout: (text: string) => void;
@@ -200,6 +202,17 @@ export function buildProgram(deps: CliDeps): Command {
         deps.stdout(formatCallSummary(result));
       },
     );
+
+  program
+    .command("review")
+    .description(
+      "UC3: review one NDA against the playbook; so far, its clause map and missing clauses",
+    )
+    .argument("<contractId>", "contract ID in the firm's contracts, e.g. nda-rev-hand-02")
+    .action(async (contractId: string) => {
+      const result = await reviewContract(contractId, cachedDeps());
+      for (const line of renderReview(result)) deps.stdout(line);
+    });
 
   /** An eval's command: run it, or with `--review-sheet` build the review sheet instead. */
   const evalCommand =
