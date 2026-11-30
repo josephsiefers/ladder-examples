@@ -20,6 +20,10 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # For actionlint's shellcheck too, which ignores .shellcheckrc. SC2016: jq and envsubst need
+      # their $names in single quotes. SC2129 only suggests another way to write redirects.
+      SHELLCHECK_OPTS: --exclude=SC2016,SC2129
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -50,7 +54,7 @@ jobs:
           tar -xzf shellcheck.tar.gz -C bin --strip-components=1 "shellcheck-v$SHELLCHECK_VERSION/shellcheck"
           echo "$RUNNER_TEMP/lint/bin" >> "$GITHUB_PATH"
       # Also runs shellcheck on the workflows' `run:` scripts.
-      - run: actionlint -color
+      - run: actionlint
       - run: shellcheck .github/factory/*.sh scripts/*.sh
       # Husky runs the hook with `sh`, and it has no shebang to say so.
       - run: shellcheck --shell=sh .husky/pre-commit
