@@ -19,6 +19,7 @@ import {
   type CacheStore,
   createAnthropicLlm,
   createCachedLlm,
+  createCappedLlm,
   createFileCacheStore,
   formatCallSummary,
 } from "./core/llm";
@@ -271,7 +272,8 @@ function loadOptionalEnvFile(): void {
 if (import.meta.main) {
   loadOptionalEnvFile();
   process.exitCode = await run(process.argv, {
-    llm: createAnthropicLlm({ apiKey: process.env.ANTHROPIC_API_KEY }),
+    // One cap on live calls for the whole process, below the cache so replays never wait.
+    llm: createCappedLlm(createAnthropicLlm({ apiKey: process.env.ANTHROPIC_API_KEY })),
     llmCache: createFileCacheStore(),
     documents: createFirmDocuments(),
     evalStore: createEvalStore(),

@@ -57,6 +57,7 @@ Future use cases record their discovery card, justification sentence, and **open
 |---|---|---|
 | Runtime | Node 22, TypeScript strict, `tsx` | ESM, `noUncheckedIndexedAccess` |
 | SDK | `@anthropic-ai/sdk` | Imported only by `core/llm` |
+| Word diff | `diff` | Imported only by `core/text` (`wordDiff`) |
 | Schemas | `zod` | All structured LLM output is validated |
 | CLI | `commander` | Binary name `ladder` |
 | Tests | `vitest` | Colocated `*.test.ts` |
@@ -86,8 +87,9 @@ Future use cases record their discovery card, justification sentence, and **open
 ### Layout
 ```
 src/cli.ts                      CLI entry (commander)
-src/core/llm/                   client, models, structured output, cache, fake LLM, pricing
-src/core/documents/             translation layer over data/firm
+src/core/llm/                   client, models, structured output, cache, in-flight cap, fake LLM, pricing
+src/core/documents/             translation layer over data/firm; the playbook's clause types
+src/core/text/                  wordDiff (the only importer of `diff`)
 src/core/eval/                  datasets, runner, stats, reports, review sheets
 src/usecases/01-contract-snapshot/
 src/usecases/02-intake-triage/  each: index.ts, schema.ts, prompts.ts, eval.ts

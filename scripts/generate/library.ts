@@ -2,35 +2,20 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { CLAUSE_TYPES } from "../../src/core/documents";
 import { readJson } from "./json";
 
 /** The clause-variant library: generator input, kept apart from the fake firm's data. */
 const LIBRARY_ROOT = fileURLToPath(new URL("../../data/library/nda/", import.meta.url));
 
 /**
- * The 15 NDA clause types of the UC3 playbook, plus `general` boilerplate, in the order the
- * library is read. Each has its own file under `clauses/`.
+ * The playbook's clause types plus `general`, the boilerplate the playbook takes no position on,
+ * in the order the library is read (the generator's seeded shuffle depends on it). Each has its
+ * own file under `clauses/`.
  */
-export const CLAUSE_TYPES = [
-  "confidential-information",
-  "exclusions",
-  "permitted-purpose",
-  "representatives",
-  "compelled-disclosure",
-  "standard-of-care",
-  "term-and-survival",
-  "return-or-destruction",
-  "no-licence",
-  "no-warranty",
-  "remedies",
-  "indemnity",
-  "limitation-of-liability",
-  "non-solicitation",
-  "governing-law-and-jurisdiction",
-  "general",
-] as const;
+export const LIBRARY_CLAUSE_TYPES = [...CLAUSE_TYPES, "general"] as const;
 
-export type ClauseType = (typeof CLAUSE_TYPES)[number];
+export type LibraryClauseType = (typeof LIBRARY_CLAUSE_TYPES)[number];
 
 /** Standard variants are named `standard-…`; UC3 adds deviation variants under other names. */
 export const STANDARD_VARIANT = /^standard-/;
@@ -86,7 +71,7 @@ export type Phrasings = z.infer<typeof phrasingsSchema>;
 
 export interface Library {
   /** Per clause type, its variants by name. */
-  clauses: Record<ClauseType, Record<string, ClauseVariant>>;
+  clauses: Record<LibraryClauseType, Record<string, ClauseVariant>>;
   titles: { mutual: string[]; "one-way": string[] };
   /** Metadata phrasings: per field, per phrasing name, one or more wordings. */
   phrasings: Phrasings;
@@ -96,7 +81,7 @@ export interface Library {
 export async function loadLibrary(root: string = LIBRARY_ROOT): Promise<Library> {
   const clauseFiles = new Set(await readdir(join(root, "clauses")));
   const extra = [...clauseFiles].filter(
-    (file) => !(CLAUSE_TYPES as readonly string[]).includes(file.replace(/\.json$/, "")),
+    (file) => !(LIBRARY_CLAUSE_TYPES as readonly string[]).includes(file.replace(/\.json$/, "")),
   );
   if (extra.length > 0)
     throw new Error(`Unknown clause types in the library: ${extra.join(", ")}.`);
@@ -106,7 +91,7 @@ export async function loadLibrary(root: string = LIBRARY_ROOT): Promise<Library>
       message: "needs at least one standard-… variant",
     });
   const entries = await Promise.all(
-    CLAUSE_TYPES.map(async (type) => {
+    LIBRARY_CLAUSE_TYPES.map(async (type) => {
       const file = `clauses/${type}.json`;
       return [
         type,
