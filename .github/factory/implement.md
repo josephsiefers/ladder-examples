@@ -30,6 +30,7 @@ Write only `${OUT_DIR}/blocked.md`, and stop, when:
 
 - the ticket is ambiguous in a way that changes what you would build;
 - a context notice says you are near or over the Definition of done's ~150k-token limit, and the rest of the ticket won't fit (act on the notice: it tells you when to stop);
+- the ticket needs a change under `.github/workflows/`, which is made in a local session. Hand back as soon as you know, before building the rest;
 - a check fails and fixing it is outside the ticket's scope.
 
 `blocked.md` becomes a comment on the ticket, addressed to its owner. Say what you did, what is blocking, and the decision you need. Your commits are not pushed.

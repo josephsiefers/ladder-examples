@@ -73,4 +73,4 @@ The `typescript6` alias also installs a `tsc`, and npm linked it over TypeScript
 
 ## Software factory
 
-Before changing `.github/`, changing a factory label or handling a failed factory run, read `docs/agents/factory.md`. Only the owner adds `ready-for-agent` and `agent-review`.
+Before changing `.github/` or writing a ticket that does, changing a factory label or handling a failed factory run, read `docs/agents/factory.md`. Only the owner adds `ready-for-agent` and `agent-review`.

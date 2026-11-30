@@ -39,6 +39,7 @@ Write only `${OUT_DIR}/blocked.md`, and stop, when a finding needs the owner's d
 - it is about answer-key content (an eval's gold labels or expected outputs);
 - the spec is ambiguous in a way that changes the fix;
 - the fix is outside the ticket's scope, or needs a live eval run;
+- the fix needs a change under `.github/workflows/`, which is made in a local session;
 - you disagree with the review. Say why, citing the spec or the ticket;
 - a context notice says you are near or over the Definition of done's ~150k-token limit, and the rest won't fit (act on the notice: it tells you when to stop).
 
