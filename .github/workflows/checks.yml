@@ -20,6 +20,10 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # For actionlint's shellcheck too, which ignores .shellcheckrc. SC2016: jq and envsubst need
+      # their $names in single quotes. SC2129 only suggests another way to write redirects.
+      SHELLCHECK_OPTS: --exclude=SC2016,SC2129
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,4 +35,30 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run depcruise
+      - name: Install actionlint and shellcheck, pinned by checksum
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          SHELLCHECK_VERSION: 0.11.0
+          SHELLCHECK_SHA256: b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6
+        run: |
+          mkdir -p "$RUNNER_TEMP/lint/bin"
+          cd "$RUNNER_TEMP/lint"
+          curl -fsSL -o actionlint.tar.gz \
+            "https://github.com/rhysd/actionlint/releases/download/v$ACTIONLINT_VERSION/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o shellcheck.tar.gz \
+            "https://github.com/koalaman/shellcheck/releases/download/v$SHELLCHECK_VERSION/shellcheck-v$SHELLCHECK_VERSION.linux.x86_64.tar.gz"
+          echo "$ACTIONLINT_SHA256  actionlint.tar.gz" | sha256sum --check
+          echo "$SHELLCHECK_SHA256  shellcheck.tar.gz" | sha256sum --check
+          tar -xzf actionlint.tar.gz -C bin actionlint
+          tar -xzf shellcheck.tar.gz -C bin --strip-components=1 "shellcheck-v$SHELLCHECK_VERSION/shellcheck"
+          echo "$RUNNER_TEMP/lint/bin" >> "$GITHUB_PATH"
+      # Also runs shellcheck on the workflows' `run:` scripts.
+      - run: actionlint
+      - run: shellcheck .github/factory/*.sh
+      # Its wizard library isn't hand-edited. SC1087: "$e[" there is a variable, then a literal "[".
+      # SC2329: this wizard doesn't use every library function.
+      - run: shellcheck --exclude=SC1087,SC2329 scripts/setup-factory.sh
+      # Husky runs the hook with `sh`, and it has no shebang to say so.
+      - run: shellcheck --shell=sh .husky/pre-commit
       - run: npm test

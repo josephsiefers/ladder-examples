@@ -192,4 +192,4 @@ jobs:
       - name: Report a failed review run
         if: failure() || needs.review.result != 'success'
         run: |
-          gh pr comment "$PR" --body "The automated review run failed: $RUN_URL. Add \`agent-review\` again to retry."
+          gh pr comment "$PR" --body "The automated review run failed: $RUN_URL. Read the error first: \`gh run view $GITHUB_RUN_ID --log-failed\`. Retry once its cause is fixed, or if it was temporary: add \`agent-review\` again."

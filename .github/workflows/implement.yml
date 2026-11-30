@@ -77,7 +77,7 @@ jobs:
       - name: Hand the ticket back after a failure
         if: failure()
         run: |
-          gh issue comment "$ISSUE" --body "The implementer run failed before it started: $RUN_URL. Add \`ready-for-agent\` again to retry."
+          gh issue comment "$ISSUE" --body "The implementer run failed before it started: $RUN_URL. Read the error first: \`gh run view $GITHUB_RUN_ID --log-failed\`. Retry once its cause is fixed, or if it was temporary: add \`ready-for-agent\` again."
           gh issue edit "$ISSUE" --add-label ready-for-human --remove-label agent-working
 
   build:
@@ -213,7 +213,7 @@ jobs:
       - name: Hand the ticket back after a failure
         if: failure() || needs.build.result != 'success'
         run: |
-          gh issue comment "$ISSUE" --body "The implementer run failed: $RUN_URL. Its transcript is attached to the run. Add \`ready-for-agent\` again to retry."
+          gh issue comment "$ISSUE" --body "The implementer run failed: $RUN_URL. Its transcript is attached to the run. Read the error first: \`gh run view $GITHUB_RUN_ID --log-failed\`. Retry once its cause is fixed, or if it was temporary: add \`ready-for-agent\` again."
           gh issue edit "$ISSUE" --add-label ready-for-human
 
       - name: Release the ticket
