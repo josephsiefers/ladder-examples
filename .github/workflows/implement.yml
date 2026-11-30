@@ -134,9 +134,9 @@ jobs:
           # TaskStop (for the background mutation run) stay deferred behind ToolSearch. WebSearch
           # and WebFetch are for current docs. They are in --tools but not on the allow list in
           # implement-settings.json, so auto mode's classifier judges each call. Agent lets Claude
-          # hand work such as searches to subagents, whose context doesn't count toward the session
-          # budget; the prompt leaves it to Claude when to use one. It is on the allow list, so the
-          # classifier doesn't judge it.
+          # hand work to subagents, whose context doesn't count toward the session budget. The
+          # prompts send web lookups to one; Claude still decides when to use one for anything else.
+          # Agent is on the allow list, so the classifier doesn't judge it.
           # --permission-mode auto: a classifier judges each call the settings' allow and deny rules
           # don't decide, instead of refusing it. The deny rules still hold.
           claude -p "$prompt" \

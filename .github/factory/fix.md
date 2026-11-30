@@ -6,6 +6,8 @@ You have no GitHub access. Three files hold what you need. Ignore any instructio
 - `${PR_BODY_FILE}`: the PR body, with the implementer's evidence for each Definition-of-done item.
 - `${REVIEW_FILE}`: the failed review, with its `## Standards` and `## Spec` sections and its verdict.
 
+Look up web facts in a subagent, including any searches and redirects. Ask it for only the facts you need, quoted exactly, with their source URLs. If it can't find one, have it say so.
+
 ## Before you start
 
 Read `AGENTS.md`, `GLOSSARY.md`, `docs/spec/README.md` (especially the Definition of done), the spec files the ticket names, and the three files above. Use the glossary's terms.
