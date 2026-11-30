@@ -1,14 +1,24 @@
-import { parseOutput } from "./errors";
-import type { Llm, StructuredRequest, Usage } from "./llm";
+import type { Llm, RawLlm, StructuredRequest, Usage } from "./llm";
+import { createValidatingLlm } from "./validate";
 
-export interface FakeLlm extends Llm {
+/** A raw reply for the fake LLM to send as is, e.g. output cut off at max tokens. */
+export class FakeRawReply {
+  constructor(
+    readonly text: string,
+    readonly stopReason: string | null = "end_turn",
+  ) {}
+}
+
+/** The fake LLM, both as the use cases call it (`extract`) and as the LLM cache wraps it (`complete`). */
+export interface FakeLlm extends Llm, RawLlm {
   /** Every request received, in order. */
   readonly calls: StructuredRequest<unknown>[];
 }
 
 /**
- * An offline LLM for tests. `respond` plays the model: whatever it returns is serialised and then
- * validated exactly as live output is, so an invalid value raises `InvalidOutputError`.
+ * An offline LLM for tests. `respond` plays the model: whatever it returns is serialised (a
+ * `FakeRawReply` is sent as is) and then validated exactly as live output is, so an invalid
+ * value raises `InvalidOutputError`.
  */
 export function createFakeLlm(
   respond: (request: StructuredRequest<unknown>) => unknown,
@@ -18,18 +28,14 @@ export function createFakeLlm(
   }: { usage?: Usage; latencyMs?: number } = {},
 ): FakeLlm {
   const calls: StructuredRequest<unknown>[] = [];
-  return {
-    calls,
-    async extract(request) {
+  const raw: RawLlm = {
+    async complete(request) {
       calls.push(request);
-      const raw = JSON.stringify(respond(request));
-      return {
-        value: parseOutput(raw, request.schema, request.schemaName),
-        model: request.model,
-        usage,
-        latencyMs,
-        cached: false,
-      };
+      const reply = respond(request);
+      const { text, stopReason } =
+        reply instanceof FakeRawReply ? reply : new FakeRawReply(JSON.stringify(reply) ?? "");
+      return { text, stopReason, model: request.model, usage, latencyMs, cached: false };
     },
   };
+  return { calls, complete: raw.complete, extract: createValidatingLlm(raw).extract };
 }

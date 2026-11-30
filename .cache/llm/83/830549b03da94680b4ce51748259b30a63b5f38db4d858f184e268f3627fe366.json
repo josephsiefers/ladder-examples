@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "sow",
-    "rationale": "The document is a Statement of Work No. 3 whose primary purpose is to order one specific project (the returns module rollout) under the existing Corvane MSA, setting out its scope, milestones, acceptance, and capped time-and-materials fees for that project."
-  },
+  "rawOutput": "{\"docType\":\"sow\",\"rationale\":\"The document is a Statement of Work No. 3 whose primary purpose is to order one specific project (the returns module rollout) under the existing Corvane MSA, setting out its scope, milestones, acceptance, and capped time-and-materials fees for that project.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2302,
     "outputTokens": 98
   },
   "latencyMs": 663.2338890000001,
-  "recordedAt": "2026-11-24T02:58:15.356Z"
+  "recordedAt": "2026-11-24T02:58:15.356Z",
+  "migrated": true
 }

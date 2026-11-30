@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "other",
-    "rationale": "The document's primary purpose is to set the terms of an individual's employment (role, salary, hours, pension, holidays, notice and termination), which is an employment contract and matches none of the nda, msa, dpa or sow categories."
-  },
+  "rawOutput": "{\"docType\":\"other\",\"rationale\":\"The document's primary purpose is to set the terms of an individual's employment (role, salary, hours, pension, holidays, notice and termination), which is an employment contract and matches none of the nda, msa, dpa or sow categories.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2124,
     "outputTokens": 87
   },
   "latencyMs": 1243.5705280000002,
-  "recordedAt": "2026-11-28T14:19:14.778Z"
+  "recordedAt": "2026-11-28T14:19:14.778Z",
+  "migrated": true
 }

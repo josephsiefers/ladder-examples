@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document is titled and structured as a mutual non-disclosure agreement whose primary purpose is protecting confidential information exchanged while the parties evaluate a possible software integration; its clauses are dominated by confidentiality definitions, obligations, exclusions, and return of information."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document is titled and structured as a mutual non-disclosure agreement whose primary purpose is protecting confidential information exchanged while the parties evaluate a possible software integration; its clauses are dominated by confidentiality definitions, obligations, exclusions, and return of information.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 3398,
     "outputTokens": 105
   },
   "latencyMs": 1112.0577790000007,
-  "recordedAt": "2026-11-28T14:19:11.912Z"
+  "recordedAt": "2026-11-28T14:19:11.912Z",
+  "migrated": true
 }

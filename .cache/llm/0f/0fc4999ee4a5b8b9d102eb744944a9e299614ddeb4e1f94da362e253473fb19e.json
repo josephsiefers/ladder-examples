@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Ashgrove Robotics Limited",
-        "role": "both"
-      },
-      {
-        "name": "Penhallow Data Ltd",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-03-03"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 60
-    },
-    "governingLaw": "england-and-wales",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Ashgrove Robotics Limited\",\"role\":\"both\"},{\"name\":\"Penhallow Data Ltd\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-03-03\"},\"term\":{\"kind\":\"fixed\",\"months\":24},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":60},\"governingLaw\":\"england-and-wales\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5123,
     "outputTokens": 307
   },
   "latencyMs": 1859.262514,
-  "recordedAt": "2026-11-22T20:54:25.488Z"
+  "recordedAt": "2026-11-22T20:54:25.488Z",
+  "migrated": true
 }

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import { createCachedLlm } from "./cache";
+import { createMemoryCacheStore } from "./cache-store";
+import { createFakeLlm } from "./fake";
 import { createCappedLlm, DEFAULT_MAX_IN_FLIGHT } from "./in-flight-cap";
-import type { Llm, StructuredRequest, StructuredResult } from "./llm";
+import type { RawLlm, RawResult, StructuredRequest } from "./llm";
 
 const request = (prompt: string): StructuredRequest<string> => ({
   model: "claude-haiku-5-5",
@@ -15,9 +18,9 @@ const request = (prompt: string): StructuredRequest<string> => ({
 function createHeldLlm() {
   const open: { prompt: string; settle: (fail?: Error) => void }[] = [];
   let peak = 0;
-  const llm: Llm = {
-    extract<T>(req: StructuredRequest<T>) {
-      return new Promise<StructuredResult<T>>((resolve, reject) => {
+  const llm: RawLlm = {
+    complete(req) {
+      return new Promise<RawResult>((resolve, reject) => {
         const call = {
           prompt: req.prompt,
           settle: (fail?: Error) => {
@@ -25,7 +28,8 @@ function createHeldLlm() {
             if (fail) reject(fail);
             else
               resolve({
-                value: req.prompt as T,
+                text: JSON.stringify(req.prompt),
+                stopReason: "end_turn",
                 model: req.model,
                 usage: { inputTokens: 1, outputTokens: 1 },
                 latencyMs: 1,
@@ -64,7 +68,7 @@ describe("in-flight cap", () => {
     const prompts = Array.from({ length: 10 }, (_, i) => `call ${i}`);
     // Two callers share the one capped LLM, as eval cases running in parallel do.
     const callers = [prompts.slice(0, 5), prompts.slice(5)].map((mine) =>
-      Promise.all(mine.map((prompt) => capped.extract(request(prompt)))),
+      Promise.all(mine.map((prompt) => capped.complete(request(prompt)))),
     );
 
     await flush();
@@ -72,7 +76,7 @@ describe("in-flight cap", () => {
     await drain(held.open);
 
     const results = (await Promise.all(callers)).flat();
-    expect(results.map(({ value }) => value)).toEqual(prompts);
+    expect(results.map(({ text }) => JSON.parse(text))).toEqual(prompts);
     expect(held.peak()).toBe(3);
   });
 
@@ -80,7 +84,7 @@ describe("in-flight cap", () => {
     const held = createHeldLlm();
     const capped = createCappedLlm(held.llm, { maxInFlight: 1 });
     const started: string[] = [];
-    const all = Promise.all(["a", "b", "c"].map((prompt) => capped.extract(request(prompt))));
+    const all = Promise.all(["a", "b", "c"].map((prompt) => capped.complete(request(prompt))));
     await flush();
     while (held.open.length > 0) {
       started.push(held.open[0]?.prompt ?? "");
@@ -94,8 +98,8 @@ describe("in-flight cap", () => {
   it("frees a failed call's slot for the next queued call", async () => {
     const held = createHeldLlm();
     const capped = createCappedLlm(held.llm, { maxInFlight: 1 });
-    const failing = capped.extract(request("fails"));
-    const queued = capped.extract(request("queued"));
+    const failing = capped.complete(request("fails"));
+    const queued = capped.complete(request("queued"));
 
     await flush();
     expect(held.open.map(({ prompt }) => prompt)).toEqual(["fails"]);
@@ -105,30 +109,54 @@ describe("in-flight cap", () => {
     await flush();
     expect(held.open.map(({ prompt }) => prompt)).toEqual(["queued"]);
     held.open[0]?.settle();
-    await expect(queued).resolves.toMatchObject({ value: "queued" });
+    await expect(queued).resolves.toMatchObject({ text: '"queued"' });
   });
 
   it("frees the slot when the wrapped LLM throws before returning a promise", async () => {
-    const throwing: Llm = {
-      extract() {
+    const throwing: RawLlm = {
+      complete() {
         throw new Error("bad request");
       },
     };
     const capped = createCappedLlm(throwing, { maxInFlight: 1 });
-    await expect(capped.extract(request("a"))).rejects.toThrow("bad request");
-    await expect(capped.extract(request("b"))).rejects.toThrow("bad request");
+    await expect(capped.complete(request("a"))).rejects.toThrow("bad request");
+    await expect(capped.complete(request("b"))).rejects.toThrow("bad request");
   });
 
   it("uses the default cap when none is given", async () => {
     const held = createHeldLlm();
     const capped = createCappedLlm(held.llm);
     const all = Promise.all(
-      Array.from({ length: 12 }, (_, i) => capped.extract(request(`call ${i}`))),
+      Array.from({ length: 12 }, (_, i) => capped.complete(request(`call ${i}`))),
     );
     await flush();
     expect(held.open).toHaveLength(DEFAULT_MAX_IN_FLIGHT);
     await drain(held.open);
     await all;
+  });
+
+  it("sits below the LLM cache: replays never wait for a slot, and live calls stay within the cap", async () => {
+    const llmCache = createMemoryCacheStore();
+    await createCachedLlm(
+      createFakeLlm(() => "recorded"),
+      { store: llmCache },
+    ).extract(request("recorded"));
+    const held = createHeldLlm();
+    const cached = createCachedLlm(createCappedLlm(held.llm, { maxInFlight: 2 }), {
+      store: llmCache,
+    });
+    const live = ["a", "b", "c"].map((prompt) => cached.extract(request(prompt)));
+    await flush();
+    expect(held.open).toHaveLength(2);
+
+    await expect(cached.extract(request("recorded"))).resolves.toMatchObject({
+      value: "recorded",
+      cached: true,
+    });
+
+    await drain(held.open);
+    await Promise.all(live);
+    expect(held.peak()).toBe(2);
   });
 
   it.each([0, -1, 1.5, Number.NaN])("rejects a cap of %s", (maxInFlight) => {

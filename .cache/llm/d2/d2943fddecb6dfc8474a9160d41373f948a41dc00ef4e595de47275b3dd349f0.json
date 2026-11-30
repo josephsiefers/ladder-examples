@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "sow",
-    "rationale": "The document orders one specific project, the implementation of a warehouse management system, under an existing master services agreement, and sets out its scope, deliverables, milestones, acceptance and fixed-price fees for that project."
-  },
+  "rawOutput": "{\"docType\":\"sow\",\"rationale\":\"The document orders one specific project, the implementation of a warehouse management system, under an existing master services agreement, and sets out its scope, deliverables, milestones, acceptance and fixed-price fees for that project.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2096,
     "outputTokens": 82
   },
   "latencyMs": 1238.7057129999998,
-  "recordedAt": "2026-11-28T14:19:07.696Z"
+  "recordedAt": "2026-11-28T14:19:07.696Z",
+  "migrated": true
 }

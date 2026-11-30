@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information the Discloser shares with the Recipient so it can evaluate a possible purchase; most clauses define confidential information and set confidentiality undertakings, permitted disclosure, return, and duration. The non-approach clause and the letter's title do not change that primary purpose."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document's primary purpose is to protect confidential information the Discloser shares with the Recipient so it can evaluate a possible purchase; most clauses define confidential information and set confidentiality undertakings, permitted disclosure, return, and duration. The non-approach clause and the letter's title do not change that primary purpose.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2024,
     "outputTokens": 118
   },
   "latencyMs": 931.3385149999995,
-  "recordedAt": "2026-11-28T14:19:14.296Z"
+  "recordedAt": "2026-11-28T14:19:14.296Z",
+  "migrated": true
 }

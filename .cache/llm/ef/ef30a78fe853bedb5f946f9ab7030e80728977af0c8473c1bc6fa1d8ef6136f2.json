@@ -212,35 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Brightwater Analytics, Inc.",
-        "role": "both"
-      },
-      {
-        "name": "Solano Grid Technologies LLC",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "last-signature"
-    },
-    "term": {
-      "kind": "until-terminated",
-      "noticeDays": 30
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 36
-    },
-    "governingLaw": "california",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Brightwater Analytics, Inc.\",\"role\":\"both\"},{\"name\":\"Solano Grid Technologies LLC\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"last-signature\"},\"term\":{\"kind\":\"until-terminated\",\"noticeDays\":30},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":36},\"governingLaw\":\"california\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 4667,
     "outputTokens": 322
   },
   "latencyMs": 1678.816406,
-  "recordedAt": "2026-11-22T18:47:43.604Z"
+  "recordedAt": "2026-11-22T18:47:43.604Z",
+  "migrated": true
 }

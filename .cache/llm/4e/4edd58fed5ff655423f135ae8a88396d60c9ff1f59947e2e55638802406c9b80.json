@@ -212,34 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Orrin Medical Devices Inc.",
-        "role": "recipient"
-      },
-      {
-        "name": "Halcyon Clinical Research LLC",
-        "role": "discloser"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "not-stated"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 12
-    },
-    "survivalPeriod": {
-      "kind": "indefinite"
-    },
-    "governingLaw": "singapore",
-    "mutuality": "one-way"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Orrin Medical Devices Inc.\",\"role\":\"recipient\"},{\"name\":\"Halcyon Clinical Research LLC\",\"role\":\"discloser\"}],\"effectiveDate\":{\"kind\":\"not-stated\"},\"term\":{\"kind\":\"fixed\",\"months\":12},\"survivalPeriod\":{\"kind\":\"indefinite\"},\"governingLaw\":\"singapore\",\"mutuality\":\"one-way\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5051,
     "outputTokens": 306
   },
   "latencyMs": 1916.56214,
-  "recordedAt": "2026-11-22T20:54:27.392Z"
+  "recordedAt": "2026-11-22T20:54:27.392Z",
+  "migrated": true
 }

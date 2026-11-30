@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "other",
-    "rationale": "The document is a settlement letter whose primary purpose is to resolve an existing dispute over racking installation through a payment, remedial works and release of claims. It is not an NDA, MSA, DPA or SOW, and the settlement category falls under other."
-  },
+  "rawOutput": "{\"docType\":\"other\",\"rationale\":\"The document is a settlement letter whose primary purpose is to resolve an existing dispute over racking installation through a payment, remedial works and release of claims. It is not an NDA, MSA, DPA or SOW, and the settlement category falls under other.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 1955,
     "outputTokens": 94
   },
   "latencyMs": 1710.759763,
-  "recordedAt": "2026-11-28T01:57:57.410Z"
+  "recordedAt": "2026-11-28T01:57:57.410Z",
+  "migrated": true
 }

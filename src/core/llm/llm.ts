@@ -32,6 +32,21 @@ export interface StructuredResult<T> extends CallStats {
   value: T;
 }
 
+/** What the model sent back for one call, before any parsing: its text, stop reason and cost. */
+export interface RawResult extends CallStats {
+  text: string;
+  /** Why the model stopped, e.g. `end_turn` or `max_tokens`; null when unknown. */
+  stopReason: string | null;
+}
+
+/**
+ * The lower-level call beneath `Llm`: it returns the model's raw output, valid or not. The LLM
+ * cache records and replays at this level; `createValidatingLlm` turns it into an `Llm`.
+ */
+export interface RawLlm {
+  complete(request: StructuredRequest<unknown>): Promise<RawResult>;
+}
+
 /** The seam every use case calls the model through; tests inject the fake LLM here. */
 export interface Llm {
   extract<T>(request: StructuredRequest<T>): Promise<StructuredResult<T>>;

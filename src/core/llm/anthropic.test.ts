@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { createAnthropicLlm, type MessagesClient } from "./anthropic";
 import { InvalidOutputError, MissingApiKeyError } from "./errors";
+import { createValidatingLlm } from "./validate";
 
 const YES_NO = z.object({ answer: z.enum(["yes", "no"]) });
 
@@ -28,12 +29,12 @@ function reply(text: string, overrides: Partial<Reply> = {}): Reply {
 function setUp(response: Reply) {
   const create = vi.fn<MessagesClient["create"]>(async () => response);
   let tick = 1000;
-  const llm = createAnthropicLlm({
+  const raw = createAnthropicLlm({
     apiKey: "test-key",
     makeClient: () => ({ create }),
     now: () => (tick += 850) - 850,
   });
-  return { llm, create };
+  return { raw, llm: createValidatingLlm(raw), create };
 }
 
 describe("Anthropic LLM", () => {
@@ -83,6 +84,21 @@ describe("Anthropic LLM", () => {
     });
   });
 
+  it("returns the raw output and stop reason, valid or not, with the call's stats", async () => {
+    const { raw } = setUp(reply('{"answer":', { stop_reason: "max_tokens" }));
+
+    const result = await raw.complete(REQUEST);
+
+    expect(result).toEqual({
+      text: '{"answer":',
+      stopReason: "max_tokens",
+      model: "claude-haiku-5-5",
+      usage: { inputTokens: 1234, outputTokens: 56 },
+      latencyMs: 850,
+      cached: false,
+    });
+  });
+
   it("joins the text blocks of the response, skipping other blocks, before parsing", async () => {
     const { llm } = setUp(
       reply("", {
@@ -110,6 +126,12 @@ describe("Anthropic LLM", () => {
     await expect(extract).rejects.toMatchObject({
       name: "InvalidOutputError",
       raw,
+      stats: {
+        model: "claude-haiku-5-5",
+        usage: { inputTokens: 1234, outputTokens: 56 },
+        latencyMs: 850,
+        cached: false,
+      },
       message:
         "Model output does not match schema 'yes-no': " +
         'answer: Invalid option: expected one of "yes"|"no"; ' +
@@ -157,7 +179,7 @@ describe("Anthropic LLM", () => {
     "explains a missing API key (%j) without calling the API",
     async (key) => {
       const makeClient = vi.fn<(apiKey: string) => MessagesClient>();
-      const llm = createAnthropicLlm({ apiKey: key, makeClient });
+      const llm = createValidatingLlm(createAnthropicLlm({ apiKey: key, makeClient }));
 
       const extract = llm.extract(REQUEST);
 
@@ -173,7 +195,7 @@ describe("Anthropic LLM", () => {
   it("creates the SDK client once, with the API key", async () => {
     const create = vi.fn<MessagesClient["create"]>(async () => reply('{"answer":"yes"}'));
     const makeClient = vi.fn<(apiKey: string) => MessagesClient>(() => ({ create }));
-    const llm = createAnthropicLlm({ apiKey: "sk-test", makeClient });
+    const llm = createValidatingLlm(createAnthropicLlm({ apiKey: "sk-test", makeClient }));
 
     await llm.extract(REQUEST);
     await llm.extract(REQUEST);

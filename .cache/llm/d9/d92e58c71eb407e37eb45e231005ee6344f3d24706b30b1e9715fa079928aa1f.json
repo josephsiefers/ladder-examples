@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "msa",
-    "rationale": "The document's primary purpose is to set the framework terms (services, fees, IP, liability, term and termination) under which the Supplier provides professional services over time, with specific work ordered later via statements of work. Its confidentiality-free structure and lack of a single project scope make it a master services agreement rather than a SOW or NDA."
-  },
+  "rawOutput": "{\"docType\":\"msa\",\"rationale\":\"The document's primary purpose is to set the framework terms (services, fees, IP, liability, term and termination) under which the Supplier provides professional services over time, with specific work ordered later via statements of work. Its confidentiality-free structure and lack of a single project scope make it a master services agreement rather than a SOW or NDA.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2173,
     "outputTokens": 119
   },
   "latencyMs": 1374.3313049999997,
-  "recordedAt": "2026-11-28T14:19:13.309Z"
+  "recordedAt": "2026-11-28T14:19:13.309Z",
+  "migrated": true
 }

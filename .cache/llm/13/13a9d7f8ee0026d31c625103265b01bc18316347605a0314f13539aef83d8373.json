@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "dpa",
-    "rationale": "Despite the title's ambiguity, the document's primary purpose is to govern how the Processor handles employees' personal data on the Controller's behalf, covering processing details, instructions, security, sub-processors, breach notice, data subject requests, transfers and deletion, as Article 28 UK GDPR requires."
-  },
+  "rawOutput": "{\"docType\":\"dpa\",\"rationale\":\"Despite the title's ambiguity, the document's primary purpose is to govern how the Processor handles employees' personal data on the Controller's behalf, covering processing details, instructions, security, sub-processors, breach notice, data subject requests, transfers and deletion, as Article 28 UK GDPR requires.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2249,
     "outputTokens": 117
   },
   "latencyMs": 1120.6854380000004,
-  "recordedAt": "2026-11-28T14:19:11.414Z"
+  "recordedAt": "2026-11-28T14:19:11.414Z",
+  "migrated": true
 }

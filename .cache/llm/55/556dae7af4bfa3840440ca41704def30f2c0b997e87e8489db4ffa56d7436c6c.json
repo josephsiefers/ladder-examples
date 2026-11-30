@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Veridian Payments Pte. Ltd.",
-        "role": "discloser"
-      },
-      {
-        "name": "Saltmarsh Analytics Limited",
-        "role": "recipient"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-11-30"
-    },
-    "term": {
-      "kind": "until-terminated",
-      "noticeDays": 60
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "governingLaw": "delaware",
-    "mutuality": "one-way"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Veridian Payments Pte. Ltd.\",\"role\":\"discloser\"},{\"name\":\"Saltmarsh Analytics Limited\",\"role\":\"recipient\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-11-30\"},\"term\":{\"kind\":\"until-terminated\",\"noticeDays\":60},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":24},\"governingLaw\":\"delaware\",\"mutuality\":\"one-way\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5250,
     "outputTokens": 420
   },
   "latencyMs": 3021.8621029999995,
-  "recordedAt": "2026-11-22T20:54:34.665Z"
+  "recordedAt": "2026-11-22T20:54:34.665Z",
+  "migrated": true
 }

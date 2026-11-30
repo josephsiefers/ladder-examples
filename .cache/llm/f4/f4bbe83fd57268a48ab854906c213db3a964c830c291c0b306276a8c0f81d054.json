@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "dpa",
-    "rationale": "The document's primary purpose is to govern how the processor handles Coldharbour's employees' personal data on its behalf, covering instructions, security, sub-processors, transfers, breach notification, data subject requests and return or deletion, as data protection law requires. The title and content both confirm it is a data processing agreement rather than a services framework or confidentiality agreement."
-  },
+  "rawOutput": "{\"docType\":\"dpa\",\"rationale\":\"The document's primary purpose is to govern how the processor handles Coldharbour's employees' personal data on its behalf, covering instructions, security, sub-processors, transfers, breach notification, data subject requests and return or deletion, as data protection law requires. The title and content both confirm it is a data processing agreement rather than a services framework or confidentiality agreement.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2330,
     "outputTokens": 132
   },
   "latencyMs": 1093.8752870000008,
-  "recordedAt": "2026-11-28T01:58:02.496Z"
+  "recordedAt": "2026-11-28T01:58:02.496Z",
+  "migrated": true
 }

@@ -2,8 +2,9 @@ import { z } from "zod";
 import { type CacheKeyFields, cacheKey, cacheKeyFieldsSchema } from "./cache-key";
 import type { CacheStore } from "./cache-store";
 import { CacheMissError, CorruptCacheEntryError, formatIssues } from "./errors";
-import type { Llm, StructuredRequest, StructuredResult, Usage } from "./llm";
+import type { Llm, RawLlm, RawResult, StructuredRequest, Usage } from "./llm";
 import { DEFAULT_MAX_TOKENS, outputJsonSchema } from "./request";
+import { createValidatingLlm } from "./validate";
 
 /**
  * - `read-through`: replay a hit; on a miss, call live and record.
@@ -20,33 +21,43 @@ export interface CachedLlmOptions {
   date?: () => Date;
 }
 
-/** One recorded call: what was asked (the key fields), the validated value, and what it cost. */
+/**
+ * One recorded call: what was asked (the key fields), the model's raw output and stop reason,
+ * valid or not, and what it cost. `migrated` marks an entry converted from the old format, whose
+ * raw output is its validated value re-serialised, not the model's exact text.
+ */
 interface CacheEntry {
   key: CacheKeyFields;
-  value: unknown;
+  rawOutput: string;
+  stopReason: string | null;
   usage: Usage;
   latencyMs: number;
   recordedAt: string;
+  migrated?: true;
 }
 
-const entrySchema = z.object({
+const entrySchema = z.strictObject({
   key: cacheKeyFieldsSchema,
-  value: z.unknown(),
+  rawOutput: z.string(),
+  stopReason: z.string().nullable(),
   usage: z.object({ inputTokens: z.number(), outputTokens: z.number() }),
   latencyMs: z.number(),
   recordedAt: z.string(),
+  migrated: z.literal(true).optional(),
 });
 
 /**
- * Wraps `llm` so each call is recorded on disk and replayed on a repeat. A hit reports the
- * original call's usage and latency, so cost and latency reports stay meaningful on replay.
+ * Wraps the raw call `raw` so each call that gets a model response is recorded on disk, valid or
+ * not, and replayed on a repeat. Live and replayed output then go through the same validation,
+ * so invalid output replays as the same `InvalidOutputError`. A hit reports the original call's
+ * usage and latency, so cost and latency reports stay meaningful on replay.
  */
 export function createCachedLlm(
-  llm: Llm,
+  raw: RawLlm,
   { mode = "read-through", store, date = () => new Date() }: CachedLlmOptions,
 ): Llm {
-  return {
-    async extract<T>(request: StructuredRequest<T>) {
+  return createValidatingLlm({
+    async complete(request) {
       const fields = keyFields(request);
       const key = cacheKey(fields);
       if (mode !== "live") {
@@ -55,19 +66,20 @@ export function createCachedLlm(
         if (mode === "replay-only") throw new CacheMissError(describeKeyFields(fields), key);
       }
 
-      const result = await llm.extract(request);
+      // An error with no model response (no API key, network, rate limit) throws here, unrecorded.
+      const result = await raw.complete(request);
       const entry: CacheEntry = {
         key: fields,
-        value: result.value,
+        rawOutput: result.text,
+        stopReason: result.stopReason,
         usage: result.usage,
         latencyMs: result.latencyMs,
         recordedAt: date().toISOString(),
       };
-      // Serialised before the store is touched, so a value that cannot be serialised writes nothing.
       await store.write(key, `${JSON.stringify(entry, null, 2)}\n`);
       return result;
     },
-  };
+  });
 }
 
 function keyFields(request: StructuredRequest<unknown>): CacheKeyFields {
@@ -82,19 +94,19 @@ function keyFields(request: StructuredRequest<unknown>): CacheKeyFields {
   };
 }
 
-/** The entry under `key` as a result, or undefined when there is none. Anything unreadable throws. */
-async function replay<T>(
+/** The entry under `key` as a raw result, or undefined when there is none. Anything unreadable throws. */
+async function replay(
   store: CacheStore,
   key: string,
-  request: StructuredRequest<T>,
-): Promise<StructuredResult<T> | undefined> {
-  const raw = await store.read(key);
-  if (raw === undefined) return undefined;
+  request: StructuredRequest<unknown>,
+): Promise<RawResult | undefined> {
+  const text = await store.read(key);
+  if (text === undefined) return undefined;
 
   const corrupt = (detail: string) => new CorruptCacheEntryError(store.locate(key), detail);
   let json: unknown;
   try {
-    json = JSON.parse(raw);
+    json = JSON.parse(text);
   } catch {
     throw corrupt("not valid JSON");
   }
@@ -102,15 +114,10 @@ async function replay<T>(
   if (!entry.success) throw corrupt(formatIssues(entry.error));
   if (cacheKey(entry.data.key) !== key)
     throw corrupt("its key fields do not hash to its file name");
-  const value = request.schema.safeParse(entry.data.value);
-  if (!value.success) {
-    throw corrupt(
-      `value does not match schema '${request.schemaName}': ${formatIssues(value.error)}`,
-    );
-  }
 
   return {
-    value: value.data,
+    text: entry.data.rawOutput,
+    stopReason: entry.data.stopReason,
     model: request.model,
     usage: entry.data.usage,
     latencyMs: entry.data.latencyMs,

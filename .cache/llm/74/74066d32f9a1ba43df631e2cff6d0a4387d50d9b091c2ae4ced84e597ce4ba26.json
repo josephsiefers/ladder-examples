@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "dpa",
-    "rationale": "Although titled a 'Data Sharing Agreement' and containing a confidentiality clause, its primary purpose, stated in clause 1.2, is to govern a processor's handling of the controller's employees' personal data, covering instructions, security, sub-processors, transfers, breach notification and data subject requests, as data protection law requires."
-  },
+  "rawOutput": "{\"docType\":\"dpa\",\"rationale\":\"Although titled a 'Data Sharing Agreement' and containing a confidentiality clause, its primary purpose, stated in clause 1.2, is to govern a processor's handling of the controller's employees' personal data, covering instructions, security, sub-processors, transfers, breach notification and data subject requests, as data protection law requires.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2560,
     "outputTokens": 124
   },
   "latencyMs": 1237.5530769999987,
-  "recordedAt": "2026-11-28T14:19:21.399Z"
+  "recordedAt": "2026-11-28T14:19:21.399Z",
+  "migrated": true
 }

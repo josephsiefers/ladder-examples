@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Sunstone Learning Pte. Ltd.",
-        "role": "both"
-      },
-      {
-        "name": "Arden Publishing Limited",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-09-01"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 12
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "governingLaw": "singapore",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Sunstone Learning Pte. Ltd.\",\"role\":\"both\"},{\"name\":\"Arden Publishing Limited\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-09-01\"},\"term\":{\"kind\":\"fixed\",\"months\":12},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":24},\"governingLaw\":\"singapore\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5262,
     "outputTokens": 316
   },
   "latencyMs": 1824.2273569999998,
-  "recordedAt": "2026-11-22T20:54:23.968Z"
+  "recordedAt": "2026-11-22T20:54:23.968Z",
+  "migrated": true
 }

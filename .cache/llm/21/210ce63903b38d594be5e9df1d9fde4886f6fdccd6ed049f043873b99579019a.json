@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "sow",
-    "rationale": "The document is titled and expressly described as a statement of work under an existing master services agreement; its primary purpose is to order one specific warehouse system implementation project, setting out scope, deliverables, milestones, acceptance and fees. The confidentiality and IP sections are subsidiary terms and do not change the type."
-  },
+  "rawOutput": "{\"docType\":\"sow\",\"rationale\":\"The document is titled and expressly described as a statement of work under an existing master services agreement; its primary purpose is to order one specific warehouse system implementation project, setting out scope, deliverables, milestones, acceptance and fees. The confidentiality and IP sections are subsidiary terms and do not change the type.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2537,
     "outputTokens": 114
   },
   "latencyMs": 1269.8082090000007,
-  "recordedAt": "2026-11-28T14:19:10.790Z"
+  "recordedAt": "2026-11-28T14:19:10.790Z",
+  "migrated": true
 }

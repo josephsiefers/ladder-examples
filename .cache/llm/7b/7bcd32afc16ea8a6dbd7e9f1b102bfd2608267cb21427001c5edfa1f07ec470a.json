@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "dpa",
-    "rationale": "The document's primary purpose is to govern how the payroll provider processes employee personal data on behalf of the client, covering processing details, processor obligations, sub-processors, breach notification, transfers, and audit as required by Article 28 UK GDPR."
-  },
+  "rawOutput": "{\"docType\":\"dpa\",\"rationale\":\"The document's primary purpose is to govern how the payroll provider processes employee personal data on behalf of the client, covering processing details, processor obligations, sub-processors, breach notification, transfers, and audit as required by Article 28 UK GDPR.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2314,
     "outputTokens": 97
   },
   "latencyMs": 1417.1493030000001,
-  "recordedAt": "2026-11-24T02:58:15.617Z"
+  "recordedAt": "2026-11-24T02:58:15.617Z",
+  "migrated": true
 }

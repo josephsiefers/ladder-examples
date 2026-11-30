@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information the Discloser shares with a prospective investor for evaluating a possible investment; most clauses define confidential information and the recipient's secrecy obligations, so it is a one-way NDA despite the title 'Confidentiality Agreement' and the cover note's framing."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document's primary purpose is to protect confidential information the Discloser shares with a prospective investor for evaluating a possible investment; most clauses define confidential information and the recipient's secrecy obligations, so it is a one-way NDA despite the title 'Confidentiality Agreement' and the cover note's framing.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2267,
     "outputTokens": 117
   },
   "latencyMs": 1167.6511010000004,
-  "recordedAt": "2026-11-24T02:58:15.028Z"
+  "recordedAt": "2026-11-24T02:58:15.028Z",
+  "migrated": true
 }

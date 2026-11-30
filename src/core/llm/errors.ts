@@ -1,6 +1,10 @@
 import type { z } from "zod";
+import type { CallStats } from "./llm";
 
-/** The model's output is not valid JSON or does not match the schema. Never retried silently. */
+/**
+ * The model's output is not valid JSON or does not match the schema. Never retried silently.
+ * `stats` is what the failed call cost, so an eval still counts it.
+ */
 export class InvalidOutputError extends Error {
   override name = "InvalidOutputError";
 
@@ -8,6 +12,7 @@ export class InvalidOutputError extends Error {
     readonly schemaName: string,
     readonly raw: string,
     detail: string,
+    readonly stats: CallStats,
   ) {
     super(`Model output does not match schema '${schemaName}': ${detail}.\nRaw output:\n${raw}`);
   }
@@ -60,23 +65,4 @@ export function formatIssues(error: z.ZodError): string {
   return error.issues
     .map((issue) => `${issue.path.join(".") || "(root)"}: ${issue.message}`)
     .join("; ");
-}
-
-/** Parses raw model output as JSON and validates it against `schema`, or throws `InvalidOutputError`. */
-export function parseOutput<T>(
-  raw: string,
-  schema: z.ZodType<T>,
-  schemaName: string,
-  stopReason?: string | null,
-): T {
-  let json: unknown;
-  try {
-    json = JSON.parse(raw);
-  } catch {
-    const suffix = stopReason ? ` (stop reason: ${stopReason})` : "";
-    throw new InvalidOutputError(schemaName, raw, `not valid JSON${suffix}`);
-  }
-  const result = schema.safeParse(json);
-  if (!result.success) throw new InvalidOutputError(schemaName, raw, formatIssues(result.error));
-  return result.data;
 }

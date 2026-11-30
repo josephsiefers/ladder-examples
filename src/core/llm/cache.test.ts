@@ -1,61 +1,9 @@
-import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { z } from "zod";
+import { describe, expect, it } from "vitest";
 import { createCachedLlm } from "./cache";
-import { createFileCacheStore } from "./cache-store";
+import { liveLlm, REQUEST, useCacheDir } from "./cache.fixtures";
 import { CacheMissError, CorruptCacheEntryError } from "./errors";
-import { createFakeLlm } from "./fake";
-import type { Llm } from "./llm";
 
-const YES_NO = z.object({ answer: z.enum(["yes", "no"]) });
-
-const REQUEST = {
-  model: "claude-haiku-5-5",
-  system: "Answer yes or no.",
-  prompt: "Is the sky blue?",
-  schema: YES_NO,
-  schemaName: "yes-no",
-} as const;
-
-let dir: string;
-beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "llm-cache-"));
-});
-afterEach(async () => {
-  await rm(dir, { recursive: true, force: true });
-});
-
-/** The file store over this test's directory. */
-const fileStore = () => createFileCacheStore(dir);
-
-/** A call-counting fake LLM that answers "yes" with fixed usage and latency. */
-function liveLlm(answer: () => "yes" | "no" = () => "yes") {
-  return createFakeLlm(() => ({ answer: answer() }), {
-    usage: { inputTokens: 1200, outputTokens: 30 },
-    latencyMs: 2500,
-  });
-}
-
-/** Every file under the cache directory, relative to it. */
-async function cacheFiles(): Promise<string[]> {
-  const entries = await readdir(dir, { recursive: true, withFileTypes: true });
-  return entries
-    .filter((entry) => entry.isFile())
-    .map((entry) => join(entry.parentPath, entry.name).slice(dir.length + 1))
-    .toSorted();
-}
-
-/** Records one entry, lets `corrupt` rewrite its JSON, and returns its path. */
-async function corruptEntry(corrupt: (entry: Record<string, unknown>) => unknown) {
-  await createCachedLlm(liveLlm(), { store: fileStore() }).extract(REQUEST);
-  const file = join(dir, (await cacheFiles())[0] ?? "");
-  const entry = JSON.parse(await readFile(file, "utf8"));
-  const corrupted = corrupt(entry);
-  await writeFile(file, typeof corrupted === "string" ? corrupted : JSON.stringify(corrupted));
-  return file;
-}
+const { fileStore, cacheFiles, onlyEntry, rewriteEntry } = useCacheDir();
 
 describe("cached LLM", () => {
   describe("read-through (the default)", () => {
@@ -77,7 +25,7 @@ describe("cached LLM", () => {
 
     it("replays a hit without calling the LLM, with the original usage and latency, marked cached", async () => {
       await createCachedLlm(liveLlm(), { store: fileStore() }).extract(REQUEST);
-      const live = liveLlm(() => "no");
+      const live = liveLlm(() => ({ answer: "no" }));
 
       const result = await createCachedLlm(live, { store: fileStore() }).extract(REQUEST);
 
@@ -102,7 +50,7 @@ describe("cached LLM", () => {
       expect(live.calls.map((call) => call.sampleIndex)).toEqual([undefined, 1]);
     });
 
-    it("stores the key fields, value, usage, latency and recording time, sharded by key prefix", async () => {
+    it("stores the key fields, raw output, stop reason, usage, latency and recording time, sharded by key prefix, with no migrated mark", async () => {
       const llm = createCachedLlm(liveLlm(), {
         store: fileStore(),
         date: () => new Date("2026-11-22T09:00:00.000Z"),
@@ -113,7 +61,7 @@ describe("cached LLM", () => {
       const files = await cacheFiles();
       expect(files).toHaveLength(1);
       expect(files[0]).toMatch(/^([0-9a-f]{2})\/\1[0-9a-f]{62}\.json$/);
-      expect(JSON.parse(await readFile(join(dir, files[0] ?? ""), "utf8"))).toEqual({
+      expect((await onlyEntry()).entry).toEqual({
         key: {
           model: "claude-haiku-5-5",
           system: "Answer yes or no.",
@@ -128,7 +76,8 @@ describe("cached LLM", () => {
           maxTokens: 4096,
           sampleIndex: 2,
         },
-        value: { answer: "yes" },
+        rawOutput: '{"answer":"yes"}',
+        stopReason: "end_turn",
         usage: { inputTokens: 1200, outputTokens: 30 },
         latencyMs: 2500,
         recordedAt: "2026-11-22T09:00:00.000Z",
@@ -138,11 +87,8 @@ describe("cached LLM", () => {
 
   describe("live", () => {
     it("always calls the LLM and overwrites the entry", async () => {
-      await createCachedLlm(
-        liveLlm(() => "yes"),
-        { store: fileStore() },
-      ).extract(REQUEST);
-      const live = liveLlm(() => "no");
+      await createCachedLlm(liveLlm(), { store: fileStore() }).extract(REQUEST);
+      const live = liveLlm(() => ({ answer: "no" }));
 
       const result = await createCachedLlm(live, { store: fileStore(), mode: "live" }).extract(
         REQUEST,
@@ -196,9 +142,20 @@ describe("cached LLM", () => {
       ["is not JSON", () => '{"key":', "not valid JSON"],
       ["lacks a field", (entry) => ({ ...entry, usage: undefined }), "usage: Invalid input"],
       [
-        "holds a value that fails the schema",
-        (entry) => ({ ...entry, value: { answer: "maybe" } }),
-        "value does not match schema 'yes-no': answer: Invalid option",
+        "is in the old format, holding a validated value",
+        // Undefined fields are left out of the JSON.
+        (entry) => ({
+          ...entry,
+          rawOutput: undefined,
+          stopReason: undefined,
+          value: { answer: "yes" },
+        }),
+        "rawOutput: Invalid input: expected string, received undefined",
+      ],
+      [
+        "has a migrated mark other than true",
+        (entry) => ({ ...entry, migrated: false }),
+        "migrated: Invalid input: expected true",
       ],
       [
         "holds key fields that do not hash to its name",
@@ -208,7 +165,7 @@ describe("cached LLM", () => {
     ])(
       "is an error naming the file when it %s, never a silent miss",
       async (_, corrupt, detail) => {
-        const file = await corruptEntry(corrupt);
+        const file = await rewriteEntry(corrupt);
         const live = liveLlm();
 
         const extract = createCachedLlm(live, { store: fileStore() }).extract(REQUEST);
@@ -221,7 +178,7 @@ describe("cached LLM", () => {
     );
 
     it("is overwritten in live mode", async () => {
-      await corruptEntry(() => "garbage");
+      await rewriteEntry(() => "garbage");
 
       await createCachedLlm(liveLlm(), { store: fileStore(), mode: "live" }).extract(REQUEST);
 
@@ -231,24 +188,5 @@ describe("cached LLM", () => {
       }).extract(REQUEST);
       expect(replayed).toMatchObject({ value: { answer: "yes" }, cached: true });
     });
-  });
-
-  it("writes atomically: a value that fails to serialise leaves no partial file", async () => {
-    const unserialisable: Llm = {
-      async extract() {
-        return {
-          value: { answer: 10n } as never,
-          model: "claude-haiku-5-5",
-          usage: { inputTokens: 1, outputTokens: 1 },
-          latencyMs: 1,
-          cached: false,
-        };
-      },
-    };
-    const llm = createCachedLlm(unserialisable, { store: fileStore() });
-
-    await expect(llm.extract(REQUEST)).rejects.toThrow(/BigInt/);
-
-    expect(await cacheFiles()).toEqual([]);
   });
 });

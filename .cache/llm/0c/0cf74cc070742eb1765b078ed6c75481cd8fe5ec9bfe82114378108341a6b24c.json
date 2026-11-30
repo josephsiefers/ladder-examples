@@ -212,35 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Tidewell Energy Systems Limited",
-        "role": "both"
-      },
-      {
-        "name": "Quillon Software Ltd",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "last-signature"
-    },
-    "term": {
-      "kind": "until-terminated",
-      "noticeDays": 30
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 36
-    },
-    "governingLaw": "california",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Tidewell Energy Systems Limited\",\"role\":\"both\"},{\"name\":\"Quillon Software Ltd\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"last-signature\"},\"term\":{\"kind\":\"until-terminated\",\"noticeDays\":30},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":36},\"governingLaw\":\"california\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5157,
     "outputTokens": 325
   },
   "latencyMs": 2079.1545060000026,
-  "recordedAt": "2026-11-22T20:54:32.909Z"
+  "recordedAt": "2026-11-22T20:54:32.909Z",
+  "migrated": true
 }

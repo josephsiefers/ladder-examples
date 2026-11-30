@@ -212,35 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Ferncliff Instruments Ltd",
-        "role": "both"
-      },
-      {
-        "name": "Ostrander Materials Inc.",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "last-signature"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 18
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 36
-    },
-    "governingLaw": "england-and-wales",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Ferncliff Instruments Ltd\",\"role\":\"both\"},{\"name\":\"Ostrander Materials Inc.\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"last-signature\"},\"term\":{\"kind\":\"fixed\",\"months\":18},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":36},\"governingLaw\":\"england-and-wales\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5371,
     "outputTokens": 338
   },
   "latencyMs": 2546.231120999997,
-  "recordedAt": "2026-11-22T20:54:35.458Z"
+  "recordedAt": "2026-11-22T20:54:35.458Z",
+  "migrated": true
 }

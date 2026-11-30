@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information the Discloser shares with a prospective investor to evaluate a possible investment; nearly all its clauses define confidential information and the Recipient's secrecy obligations, despite the cover note's mention of an investment."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document's primary purpose is to protect confidential information the Discloser shares with a prospective investor to evaluate a possible investment; nearly all its clauses define confidential information and the Recipient's secrecy obligations, despite the cover note's mention of an investment.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2267,
     "outputTokens": 100
   },
   "latencyMs": 1102.440093,
-  "recordedAt": "2026-11-24T02:58:11.648Z"
+  "recordedAt": "2026-11-24T02:58:11.648Z",
+  "migrated": true
 }

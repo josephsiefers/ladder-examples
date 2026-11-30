@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "msa",
-    "rationale": "The document is titled and structured as a Master Services Agreement, setting framework terms (services standard, fees, IP, liability, term and termination) under which the supplier provides warehouse software services, with individual projects to follow under separate SOWs. The confidentiality section is only one part and does not change the primary purpose."
-  },
+  "rawOutput": "{\"docType\":\"msa\",\"rationale\":\"The document is titled and structured as a Master Services Agreement, setting framework terms (services standard, fees, IP, liability, term and termination) under which the supplier provides warehouse software services, with individual projects to follow under separate SOWs. The confidentiality section is only one part and does not change the primary purpose.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2288,
     "outputTokens": 114
   },
   "latencyMs": 1431.4048290000005,
-  "recordedAt": "2026-11-24T02:58:15.615Z"
+  "recordedAt": "2026-11-24T02:58:15.615Z",
+  "migrated": true
 }
