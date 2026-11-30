@@ -55,7 +55,10 @@ jobs:
           echo "$RUNNER_TEMP/lint/bin" >> "$GITHUB_PATH"
       # Also runs shellcheck on the workflows' `run:` scripts.
       - run: actionlint
-      - run: shellcheck .github/factory/*.sh scripts/*.sh
+      - run: shellcheck .github/factory/*.sh
+      # Its wizard library isn't hand-edited. SC1087: "$e[" there is a variable, then a literal "[".
+      # SC2329: this wizard doesn't use every library function.
+      - run: shellcheck --exclude=SC1087,SC2329 scripts/setup-factory.sh
       # Husky runs the hook with `sh`, and it has no shebang to say so.
       - run: shellcheck --shell=sh .husky/pre-commit
       - run: npm test
