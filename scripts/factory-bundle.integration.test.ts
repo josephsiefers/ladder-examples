@@ -35,7 +35,7 @@ function commit(file: string): string {
 }
 
 /** Writes a file the run hands to the publish job. */
-function hand(file: string): void {
+function writeOutput(file: string): void {
   writeFileSync(join(out, file), `${file}\n`);
 }
 
@@ -70,7 +70,7 @@ afterEach(() => {
 });
 
 describe("bundle.sh on a hand-back", () => {
-  beforeEach(() => hand("blocked.md"));
+  beforeEach(() => writeOutput("blocked.md"));
 
   it("bundles the commits, for a clone that has only the base", () => {
     commit("one.txt");
@@ -100,20 +100,38 @@ describe("bundle.sh on a hand-back", () => {
     expect(git(clone, "show", "recovered:one.txt")).toBe("one.txt");
     expect(git(clone, "ls-tree", "--name-only", "recovered")).toBe("base.txt\none.txt");
   });
+
+  it("keeps the hand-back, without a bundle, when the branch is missing", () => {
+    git(repo, "branch", "--move", "renamed");
+
+    const result = bundle();
+
+    expect(result).toMatchObject({ status: 0, bundled: false });
+    expect(result.stdout).toContain(`::warning::There is no branch ${BRANCH}`);
+  });
 });
 
 describe("bundle.sh on a normal finish", () => {
   it("bundles the commits", () => {
-    hand("pr-title.txt");
-    hand("pr-body.md");
+    writeOutput("pr-title.txt");
+    writeOutput("pr-body.md");
     const head = commit("one.txt");
 
     expect(bundle()).toMatchObject({ status: 0, bundled: true });
     expect(fetchBundle()).toBe(head);
   });
 
+  it("accepts a clean checkout whatever git's status settings are", () => {
+    writeOutput("pr-title.txt");
+    writeOutput("pr-body.md");
+    commit("one.txt");
+    git(repo, "config", "status.branch", "true");
+
+    expect(bundle()).toMatchObject({ status: 0, bundled: true });
+  });
+
   it("fails for a missing PR file", () => {
-    hand("pr-title.txt");
+    writeOutput("pr-title.txt");
     commit("one.txt");
 
     const result = bundle();
@@ -123,8 +141,8 @@ describe("bundle.sh on a normal finish", () => {
   });
 
   it("fails for uncommitted changes", () => {
-    hand("pr-title.txt");
-    hand("pr-body.md");
+    writeOutput("pr-title.txt");
+    writeOutput("pr-body.md");
     commit("one.txt");
     writeFileSync(join(repo, "untracked.txt"), "new\n");
 
@@ -136,8 +154,8 @@ describe("bundle.sh on a normal finish", () => {
   });
 
   it("fails when there are no commits", () => {
-    hand("pr-title.txt");
-    hand("pr-body.md");
+    writeOutput("pr-title.txt");
+    writeOutput("pr-body.md");
 
     const result = bundle();
 

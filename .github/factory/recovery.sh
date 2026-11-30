@@ -24,5 +24,5 @@ gh run download $GITHUB_RUN_ID --repo $GH_REPO --name outcome --dir "\$dir"
 git fetch "\$dir/commits.bundle" 'refs/heads/$branch:refs/heads/handback/${branch#agent/}'
 \`\`\`
 
-The commits haven't been reviewed. Review them before you check out the branch or run anything from it. If git rejects the last command, \`handback/${branch#agent/}\` already has other work: change that name and run the command again.
+The commits haven't been reviewed. Review them before you check out the branch or run anything from it. If the last command fails with \`non-fast-forward\`, \`handback/${branch#agent/}\` already has other work: change that name and run the command again.
 MARKDOWN
