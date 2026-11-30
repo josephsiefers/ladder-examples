@@ -155,9 +155,10 @@ describe("ladder CLI", () => {
         { length: 20 },
         (_, i) => `nda-gen-${String(i + 1).padStart(2, "0")}`,
       );
+      const smoke = ["nda-rev-hand-01", "nda-rev-hand-02"];
       const samples = ["nda-sample-01", "nda-sample-02", "nda-sample-03", "nda-sample-04"];
       expect(err).toEqual([
-        `error: Contract 'does-not-exist' not found. Known contracts: ${[...generated, ...samples].join(", ")}.`,
+        `error: Contract 'does-not-exist' not found. Known contracts: ${[...generated, ...smoke, ...samples].join(", ")}.`,
       ]);
     });
   });

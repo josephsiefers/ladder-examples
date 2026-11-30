@@ -12,6 +12,7 @@ export {
   type ContractReader,
   createFirmDocuments,
   type FirmDocuments,
+  type PlaybookReader,
 } from "./firm";
 export {
   AMBIGUITIES,
@@ -32,4 +33,11 @@ export {
   TITLE_EVIDENCE,
 } from "./intake";
 export { withMemoryQueues } from "./memory-queues";
+export {
+  type GoverningLawThresholds,
+  MalformedPlaybookError,
+  type Playbook,
+  type PlaybookEntry,
+  type SurvivalThresholds,
+} from "./playbook";
 export { renderContractForPrompt } from "./render";

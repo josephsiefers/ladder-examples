@@ -1,0 +1,9 @@
+{
+  "standardPosition": "The Receiving Party keeps the Confidential Information confidential and protects it with at least the degree of care it uses for its own confidential information of a similar nature and in any event no less than reasonable care; or holds it in strict confidence, stores it securely and takes all reasonable steps to prevent its unauthorised disclosure, copying or use. A duty to notify the Disclosing Party of any unauthorised disclosure or use is also standard.",
+  "fallbackPosition": "The same degree of care that the Receiving Party uses for its own confidential information of a similar nature, without the floor of reasonable care.",
+  "limit": "The Receiving Party must be under some positive duty to protect the Confidential Information. A duty limited to commercially reasonable efforts, or qualified by what is practicable, deviates but is within the limit. No duty of care at all, or liability only for gross negligence or wilful disclosure, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "The Receiving Party shall keep the Confidential Information secret and confidential and shall protect it using at least the degree of care that it uses to protect its own confidential information of a similar nature, and in any event no less than a reasonable degree of care."
+  ]
+}

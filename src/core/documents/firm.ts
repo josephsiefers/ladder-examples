@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Contract, parseContract } from "./contract";
 import { checkKnownIntake, type IntakeDesk, parseIntake, type RoutingRecord } from "./intake";
+import { loadPlaybook, type Playbook } from "./playbook";
 
 /** The fake firm's systems: `data/firm/` at the repo root. */
 const FIRM_ROOT = fileURLToPath(new URL("../../../data/firm/", import.meta.url));
@@ -28,10 +29,22 @@ export interface ContractReader {
   readContract(id: string): Promise<Contract>;
 }
 
-/** The whole translation layer: contracts and the intake desk. */
-export type FirmDocuments = ContractReader & IntakeDesk;
+/** Intent-level read access to the firm's NDA playbook. */
+export interface PlaybookReader {
+  /** Every clause type's entry, validated; a missing or invalid entry throws `MalformedPlaybookError`. */
+  readPlaybook(): Promise<Playbook>;
+}
+
+/** The whole translation layer: contracts, the NDA playbook and the intake desk. */
+export type FirmDocuments = ContractReader & PlaybookReader & IntakeDesk;
 
 const DOCUMENT_FILE = /\.md$/;
+
+/** For a read that failed: `undefined` if the file does not exist; any other failure rethrows. */
+function missingAsUndefined(error: NodeJS.ErrnoException): undefined {
+  if (error.code === "ENOENT") return undefined;
+  throw error;
+}
 
 /** The IDs of the `.md` documents in `dir`, sorted; none if it does not exist. */
 async function documentIds(dir: string): Promise<string[]> {
@@ -58,6 +71,7 @@ export function createFirmDocuments({
   const contractsDir = join(root, "contracts");
   const intakeDir = join(root, "intake");
   const queuesDir = join(outRoot, "queues");
+  const playbookDir = join(root, "playbook", "nda");
 
   // Only IDs listed in a directory are read, so a path-like ID can never escape it.
   const checkIntake = async (id: string) => checkKnownIntake(id, await documentIds(intakeDir));
@@ -70,6 +84,11 @@ export function createFirmDocuments({
       const markdown = await readFile(join(contractsDir, `${id}.md`), "utf8");
       return parseContract(id, markdown);
     },
+
+    readPlaybook: () =>
+      loadPlaybook((clauseType) =>
+        readFile(join(playbookDir, `${clauseType}.json`), "utf8").catch(missingAsUndefined),
+      ),
 
     listIntake: () => documentIds(intakeDir),
 

@@ -1,0 +1,19 @@
+{
+  "standardPosition": "The Agreement is governed by the laws of England and Wales. The verdict follows the governing law; which courts have jurisdiction, whether exclusive or not, does not change it. Extending the clause to non-contractual disputes, and letting the Disclosing Party seek injunctive relief in any court of competent jurisdiction, are also standard.",
+  "fallbackPosition": "The Agreement is governed by the laws of the State of New York or of the State of Delaware.",
+  "limit": "A governing law must be stated. Any other governing law (for example California, Ontario or Singapore) deviates but is within the limit. A governing law that is not stated is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "This Agreement and any dispute or claim arising out of or in connection with it, whether contractual or non-contractual, are governed by the laws of England and Wales.",
+    "Each party submits to the exclusive jurisdiction of the courts of England and Wales."
+  ],
+  "thresholds": {
+    "acceptable": [
+      "England and Wales"
+    ],
+    "fallback": [
+      "New York",
+      "Delaware"
+    ]
+  }
+}

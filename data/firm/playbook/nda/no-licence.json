@@ -1,0 +1,9 @@
+{
+  "standardPosition": "The Confidential Information remains the Disclosing Party's property, or the Disclosing Party reserves all rights in it, and no licence or other right under any intellectual property right is granted to the Receiving Party, other than the right to use the Confidential Information for the Purpose in accordance with the Agreement.",
+  "fallbackPosition": "A statement that no licence is granted, without saying that the Confidential Information remains the Disclosing Party's property.",
+  "limit": "The Receiving Party must not gain any right in the Disclosing Party's Confidential Information or intellectual property beyond use for the Purpose. A right for the Receiving Party to use feedback or suggestions the Disclosing Party gives about the Receiving Party's own products deviates but is within the limit. Any licence wider than use for the Purpose, any transfer of ownership, or any right for the Receiving Party to own improvements or developments based on the Confidential Information, is beyond the limit.",
+  "required": true,
+  "standardWording": [
+    "All Confidential Information remains the property of the Disclosing Party. No licence or other right under any patent, copyright, trade mark, trade secret or other intellectual property right is granted to the Receiving Party by this Agreement or by any disclosure of Confidential Information, other than the right to use the Confidential Information for the Purpose."
+  ]
+}
