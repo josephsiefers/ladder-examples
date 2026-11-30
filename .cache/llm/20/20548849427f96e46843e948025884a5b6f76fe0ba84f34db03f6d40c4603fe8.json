@@ -1,0 +1,95 @@
+{
+  "key": {
+    "model": "claude-haiku-5-5",
+    "system": "You are an associate at a law firm, starting the review of a mutual non-disclosure agreement against the firm's NDA playbook. Your first job is the clause map: for each of the playbook's clause types, list the paragraphs of the contract that deal with that type.\n\nEach paragraph of the contract is marked with its ID, e.g. [7.1]. Read every paragraph, including section 1 (Parties and Background): definitions and obligations sometimes sit there.\n\nDecide by SUBSTANCE, not by heading. A clause is often under a heading that does not name it, for example an indemnity inside \"Miscellaneous\", or a liability cap inside \"General\". Equally, a heading can promise more than its paragraphs deliver: list a paragraph under a type only if its own text deals with that type.\n\n- One paragraph may deal with several clause types: list it under each of them.\n- A paragraph may deal with none of them (party details, signatures, general boilerplate such as waiver, severability, entire agreement or notices): leave it out.\n- A clause type the contract does not deal with gets an empty list. Never list a paragraph just to fill a type.\n- Use only paragraph IDs that appear in the contract, exactly as written, e.g. \"13.2\".\n\nClause types:\n\nconfidential-information\n  Defines what counts as Confidential Information (the definition itself, wherever it appears, including in section 1).\n\nexclusions\n  Information the confidentiality obligations do not cover: public information, information already held, received from a third party, or independently developed.\n\npermitted-purpose\n  Limits what the Receiving Party may use the Confidential Information for (the Purpose). A paragraph that only names the Purpose as background is not this type; one that restricts use to the Purpose is.\n\nrepresentatives\n  Who the Receiving Party may pass Confidential Information on to (employees, advisers, affiliates and so on), on what conditions, and its responsibility for them.\n\ncompelled-disclosure\n  Disclosure required by law, regulation, a court, a regulator or legal process, and the notice or assistance owed when it happens.\n\nstandard-of-care\n  How carefully the Receiving Party must keep the information confidential and secure: the duty of confidence, the degree of care, security measures, notifying unauthorised disclosure.\n\nterm-and-survival\n  How long the agreement runs, how it ends, and how long the confidentiality obligations survive after it ends.\n\nreturn-or-destruction\n  Returning, destroying or deleting Confidential Information (and copies) when asked or when the agreement ends, and any copies that may be kept.\n\nno-licence\n  The Disclosing Party keeps its rights in the information; no licence or other intellectual property right is granted.\n\nno-warranty\n  No representation or warranty about the information's accuracy or completeness, and no liability for its use.\n\nremedies\n  Remedies for breach: injunctions or other equitable relief, specific performance, and remedies being cumulative.\n\nindemnity\n  One party indemnifies, holds harmless or reimburses the other for losses, costs or claims arising from a breach or from the information's use, whatever the heading.\n\nlimitation-of-liability\n  Caps, limits or excludes a party's liability (amounts, types of loss, carve-outs such as fraud or death).\n\nnon-solicitation\n  Restricts soliciting, hiring or inducing the other party's employees, staff, customers or suppliers.\n\ngoverning-law-and-jurisdiction\n  Which law governs the agreement, and which courts or forum decide disputes.",
+    "prompt": "Make the clause map for this contract.\n\n<contract id=\"nda-rev-hand-01\">\n# Mutual Non-Disclosure Agreement\n\n## 1. Parties and Background\n[1.1] This Mutual Non-Disclosure Agreement (the \"Agreement\") is made on 14 April 2026 (the \"Effective Date\") between Harrow Lane Robotics Limited, a company incorporated in England and Wales with company number 09123877 (\"Harrow Lane\"), and Pellucid Optics Ltd, a company incorporated in England and Wales with company number 12045519 (\"Pellucid\").\n[1.2] Harrow Lane and Pellucid are discussing a possible joint development of a machine-vision module for warehouse robots (the \"Purpose\").\n[1.3] Each of Harrow Lane and Pellucid will disclose Confidential Information to the other and will protect the Confidential Information it receives. References to the \"Disclosing Party\" and the \"Receiving Party\" are to each of them in that capacity.\n\n## 2. Confidential Information\n[2.1] \"Confidential Information\" means all information disclosed by or on behalf of the Disclosing Party to the Receiving Party in connection with the Purpose, whether disclosed orally, in writing, electronically or by inspection, and whether or not marked as confidential, including business plans, financial information, technical data, software, know-how, customer information and trade secrets.\n[2.2] Confidential Information also includes all notes, analyses, compilations and other materials prepared by the Receiving Party or its Representatives to the extent that they contain or reflect any information described in clause 2.1.\n\n## 3. Exclusions\n[3.1] The obligations in this Agreement do not apply to information that the Receiving Party can show: (a) is or becomes publicly available other than through a breach of this Agreement; (b) was lawfully in its possession free of any duty of confidence before it was disclosed by the Disclosing Party; (c) is lawfully received from a third party who is free to disclose it; or (d) is independently developed by or for the Receiving Party without use of the Confidential Information.\n\n## 4. Use and Protection of Confidential Information\n[4.1] The Receiving Party shall use the Confidential Information solely for the Purpose and for no other purpose whatsoever, and shall not use it to the detriment of the Disclosing Party.\n[4.2] The Receiving Party shall keep the Confidential Information secret and confidential and shall protect it using at least the degree of care that it uses to protect its own confidential information of a similar nature, and in any event no less than a reasonable degree of care.\n\n## 5. Disclosure to Representatives\n[5.1] The Receiving Party may disclose Confidential Information to its directors, officers, employees, professional advisers and contractors (its \"Representatives\") who need to know it for the Purpose, provided that each of them is informed of its confidential nature and is bound by obligations of confidentiality no less protective than those in this Agreement.\n[5.2] The Receiving Party is responsible for any act or omission of its Representatives that would be a breach of this Agreement if done by the Receiving Party.\n\n## 6. Compelled Disclosure\n[6.1] If the Receiving Party is required by law, regulation, court order or the rules of a stock exchange to disclose any Confidential Information, it may do so provided that, to the extent lawful, it gives the Disclosing Party prompt written notice of the requirement, consults with the Disclosing Party on the form of the disclosure, and discloses only the portion of the Confidential Information that it is legally required to disclose.\n\n## 7. Return or Destruction\n[7.1] On the written request of the Disclosing Party, the Receiving Party shall promptly return or destroy all documents and materials containing Confidential Information and, if requested, confirm in writing that it has done so.\n[7.2] The Receiving Party may keep copies that it is required to keep by law or regulation, or that are held in automatic electronic back-up systems, provided that they remain subject to this Agreement.\n\n## 8. No Licence\n[8.1] All Confidential Information remains the property of the Disclosing Party. No licence or other right under any patent, copyright, trade mark, trade secret or other intellectual property right is granted to the Receiving Party by this Agreement or by any disclosure of Confidential Information.\n\n## 9. No Warranty\n[9.1] All Confidential Information is provided \"as is\". The Disclosing Party gives no warranty or representation, express or implied, as to its accuracy, completeness or fitness for any purpose.\n\n## 10. Remedies\n[10.1] The Receiving Party acknowledges that damages alone may not be an adequate remedy for a breach of this Agreement, and that the Disclosing Party is entitled to seek injunctive relief, specific performance or other equitable relief for any threatened or actual breach, in addition to any other remedy available to it.\n\n## 11. Indemnity\n[11.1] The Receiving Party shall indemnify the Disclosing Party against all losses, damages, costs and expenses, including reasonable legal fees, that the Disclosing Party incurs as a direct result of any breach of this Agreement by the Receiving Party or its Representatives.\n\n## 12. Limitation of Liability\n[12.1] Neither party shall be liable to the other under this Agreement for any indirect or consequential loss, or for any loss of profit, revenue or goodwill, save that nothing in this Agreement limits the liability of the Receiving Party for a breach of its obligations of confidentiality.\n[12.2] Nothing in this Agreement limits or excludes any liability for fraud, for death or personal injury caused by negligence, or for any other liability that cannot be limited or excluded by law.\n\n## 13. Non-Solicitation\n[13.1] While this Agreement is in force, the Receiving Party shall not, directly or indirectly, solicit for employment any employee of the Disclosing Party with whom it has had contact in connection with the Purpose, provided that general advertisements not directed at such employees shall not breach this clause.\n\n## 14. Term and Survival\n[14.1] This Agreement shall remain in force for a period of two (2) years from the Effective Date, unless terminated earlier by agreement in writing.\n[14.2] The Receiving Party's obligations of confidentiality survive the expiry or termination of this Agreement for three (3) years.\n[14.3] The expiry or termination of this Agreement does not affect any rights, remedies, obligations or liabilities of the parties that have accrued before it takes effect.\n\n## 15. General\n[15.1] This Agreement is the entire agreement between the parties concerning its subject matter and supersedes all earlier understandings about that subject matter. It may be amended only in writing signed by both of them.\n[15.2] Neither party may assign this Agreement without the prior written consent of the other. This Agreement may be signed in any number of counterparts, each of which is an original.\n\n## 16. Governing Law and Jurisdiction\n[16.1] This Agreement and any dispute arising out of it are governed by the laws of England and Wales.\n[16.2] Each party submits to the exclusive jurisdiction of the courts of England and Wales.\n[16.3] Nothing in this clause prevents the Disclosing Party from applying for injunctive relief in any court of competent jurisdiction.\n\n## 17. Signatures\n[17.1] Signed for and on behalf of Harrow Lane Robotics Limited by its authorised signatory. Date: ____________.\n[17.2] Signed for and on behalf of Pellucid Optics Ltd by its authorised signatory. Date: ____________.\n</contract>",
+    "schemaName": "nda-clause-map",
+    "jsonSchema": {
+      "$defs": {
+        "__schema0": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "{minLength: 1}"
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "confidential-information": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "permitted-purpose": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "representatives": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "compelled-disclosure": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "standard-of-care": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "term-and-survival": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "return-or-destruction": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "no-licence": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "no-warranty": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "remedies": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "indemnity": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "limitation-of-liability": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "non-solicitation": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "governing-law-and-jurisdiction": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "confidential-information",
+        "exclusions",
+        "permitted-purpose",
+        "representatives",
+        "compelled-disclosure",
+        "standard-of-care",
+        "term-and-survival",
+        "return-or-destruction",
+        "no-licence",
+        "no-warranty",
+        "remedies",
+        "indemnity",
+        "limitation-of-liability",
+        "non-solicitation",
+        "governing-law-and-jurisdiction"
+      ]
+    },
+    "maxTokens": 4096,
+    "sampleIndex": 0
+  },
+  "rawOutput": "{\"confidential-information\":[\"2.1\",\"2.2\"],\"exclusions\":[\"3.1\"],\"permitted-purpose\":[\"4.1\"],\"representatives\":[\"5.1\",\"5.2\"],\"compelled-disclosure\":[\"6.1\"],\"standard-of-care\":[\"4.2\"],\"term-and-survival\":[\"14.1\",\"14.2\",\"14.3\"],\"return-or-destruction\":[\"7.1\",\"7.2\"],\"no-licence\":[\"8.1\"],\"no-warranty\":[\"9.1\"],\"remedies\":[\"10.1\",\"16.3\"],\"indemnity\":[\"11.1\"],\"limitation-of-liability\":[\"12.1\",\"12.2\"],\"non-solicitation\":[\"13.1\"],\"governing-law-and-jurisdiction\":[\"16.1\",\"16.2\",\"16.3\"]}",
+  "stopReason": "end_turn",
+  "usage": {
+    "inputTokens": 4519,
+    "outputTokens": 848
+  },
+  "latencyMs": 6438.7652,
+  "recordedAt": "2026-11-30T13:24:10.192Z"
+}

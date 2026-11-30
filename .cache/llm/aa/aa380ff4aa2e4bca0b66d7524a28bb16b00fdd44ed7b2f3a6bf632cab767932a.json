@@ -1,0 +1,95 @@
+{
+  "key": {
+    "model": "claude-haiku-5-5",
+    "system": "You are an associate at a law firm, starting the review of a mutual non-disclosure agreement against the firm's NDA playbook. Your first job is the clause map: for each of the playbook's clause types, list the paragraphs of the contract that deal with that type.\n\nEach paragraph of the contract is marked with its ID, e.g. [7.1]. Read every paragraph, including section 1 (Parties and Background): definitions and obligations sometimes sit there.\n\nDecide by SUBSTANCE, not by heading. A clause is often under a heading that does not name it, for example an indemnity inside \"Miscellaneous\", or a liability cap inside \"General\". Equally, a heading can promise more than its paragraphs deliver: list a paragraph under a type only if its own text deals with that type.\n\n- One paragraph may deal with several clause types: list it under each of them.\n- A paragraph may deal with none of them (party details, signatures, general boilerplate such as waiver, severability, entire agreement or notices): leave it out.\n- A clause type the contract does not deal with gets an empty list. Never list a paragraph just to fill a type.\n- Use only paragraph IDs that appear in the contract, exactly as written, e.g. \"13.2\".\n\nClause types:\n\nconfidential-information\n  Defines what counts as Confidential Information (the definition itself, wherever it appears, including in section 1).\n\nexclusions\n  Information the confidentiality obligations do not cover: public information, information already held, received from a third party, or independently developed.\n\npermitted-purpose\n  Limits what the Receiving Party may use the Confidential Information for (the Purpose). A paragraph that only names the Purpose as background is not this type; one that restricts use to the Purpose is.\n\nrepresentatives\n  Who the Receiving Party may pass Confidential Information on to (employees, advisers, affiliates and so on), on what conditions, and its responsibility for them.\n\ncompelled-disclosure\n  Disclosure required by law, regulation, a court, a regulator or legal process, and the notice or assistance owed when it happens.\n\nstandard-of-care\n  How carefully the Receiving Party must keep the information confidential and secure: the duty of confidence, the degree of care, security measures, notifying unauthorised disclosure.\n\nterm-and-survival\n  How long the agreement runs, how it ends, and how long the confidentiality obligations survive after it ends.\n\nreturn-or-destruction\n  Returning, destroying or deleting Confidential Information (and copies) when asked or when the agreement ends, and any copies that may be kept.\n\nno-licence\n  The Disclosing Party keeps its rights in the information; no licence or other intellectual property right is granted.\n\nno-warranty\n  No representation or warranty about the information's accuracy or completeness, and no liability for its use.\n\nremedies\n  Remedies for breach: injunctions or other equitable relief, specific performance, and remedies being cumulative.\n\nindemnity\n  One party indemnifies, holds harmless or reimburses the other for losses, costs or claims arising from a breach or from the information's use, whatever the heading.\n\nlimitation-of-liability\n  Caps, limits or excludes a party's liability (amounts, types of loss, carve-outs such as fraud or death).\n\nnon-solicitation\n  Restricts soliciting, hiring or inducing the other party's employees, staff, customers or suppliers.\n\ngoverning-law-and-jurisdiction\n  Which law governs the agreement, and which courts or forum decide disputes.",
+    "prompt": "Make the clause map for this contract.\n\n<contract id=\"nda-rev-hand-02\">\n# Mutual Confidentiality Agreement\n\n## 1. Parties and Background\n[1.1] This Mutual Confidentiality Agreement (this \"Agreement\") is entered into on 2 June 2026 (the \"Effective Date\") by and between Brindle & Rowe Analytics Limited, a company incorporated in England and Wales with company number 10477261 (\"Brindle\"), and Ostara Grid Services Ltd, a company incorporated in England and Wales with company number 13308842 (\"Ostara\"), each a \"party\".\n[1.2] Brindle and Ostara wish to exchange information for the evaluation of a demand-forecasting service for Ostara's electricity network (the \"Purpose\"). Each of them may disclose Confidential Information to the other, and in this Agreement the \"Disclosing Party\" is the party disclosing Confidential Information and the \"Receiving Party\" is the party receiving it.\n\n## 2. Definition of Confidential Information\n[2.1] In this Agreement, \"Confidential Information\" means any information of a confidential nature, in whatever form, that the Disclosing Party or its Representatives make available to the Receiving Party for the Purpose, including information that is marked as confidential and information that a reasonable person would understand to be confidential from its nature or the circumstances of its disclosure.\n\n## 3. Information Outside This Agreement\n[3.1] The Receiving Party's obligations under this Agreement do not extend to any information which the Receiving Party is able to demonstrate: (a) is already in the public domain, or enters it later, other than because this Agreement has been breached; (b) was already lawfully held by the Receiving Party, without any obligation of confidence, before the Disclosing Party disclosed it; (c) is lawfully obtained from a third party who is entitled to disclose it; or (d) is developed independently by or for the Receiving Party without using the Confidential Information.\n\n## 4. Confidentiality Obligations\n[4.1] The Receiving Party may use the Confidential Information only to the extent necessary for the Purpose.\n[4.2] The Receiving Party shall hold the Confidential Information in strict confidence, shall store it securely, and shall take all reasonable steps to prevent its unauthorised disclosure, copying or use.\n[4.3] The Receiving Party shall notify the Disclosing Party promptly on becoming aware of any unauthorised disclosure or use of the Confidential Information.\n\n## 5. Representatives\n[5.1] \"Representatives\" means the officers, employees, legal advisers, accountants and financial advisers of the Receiving Party. The Receiving Party shall limit disclosure of the Confidential Information to those Representatives who require it for the Purpose, and shall ensure that they comply with this Agreement as if they were party to it.\n\n## 6. Legally Required Disclosure\n[6.1] Where the Receiving Party or any of its Representatives is requested or required by legal process to disclose Confidential Information, the Receiving Party shall, where permitted, notify the Disclosing Party promptly so that the Disclosing Party may seek a protective order or other appropriate remedy.\n[6.2] The Receiving Party shall give the Disclosing Party reasonable assistance, at the Disclosing Party's cost, in seeking any such order.\n\n## 7. Intellectual Property\n[7.1] The Disclosing Party reserves all rights in its Confidential Information. Nothing in this Agreement grants the Receiving Party any rights in or to the Confidential Information other than the right to use it for the Purpose in accordance with this Agreement.\n\n## 8. No Representations\n[8.1] The Disclosing Party makes no representation or warranty as to the accuracy or completeness of the Confidential Information, and shall have no liability to the Receiving Party or its Representatives resulting from their use of it.\n[8.2] Only those representations and warranties that are made in a definitive written agreement, when and if signed, shall have any legal effect.\n\n## 9. Equitable Relief\n[9.1] Any unauthorised disclosure or use of Confidential Information may cause the Disclosing Party irreparable harm. The Disclosing Party may therefore apply for an injunction to restrain any breach or threatened breach of this Agreement without proving actual damage.\n[9.2] The rights and remedies in this Agreement are cumulative and are in addition to any rights or remedies provided by law.\n\n## 10. Liability\n[10.1] Nothing in this Agreement limits or excludes any liability for fraud, for death or personal injury caused by negligence, or for any other liability that cannot be limited or excluded by law.\n[10.2] Subject to clause 10.1, the total liability of each party under or in connection with this Agreement, including any liability for breach of its obligations of confidentiality, shall not exceed ten thousand pounds (£10,000).\n\n## 11. No Solicitation of Staff\n[11.1] The Receiving Party shall not, while this Agreement remains in force, induce or attempt to induce any officer or senior employee of the Disclosing Party who is involved in the Purpose to leave the employment of the Disclosing Party.\n\n## 12. Duration\n[12.1] This Agreement continues for twelve (12) months and then expires automatically.\n[12.2] The obligations in this Agreement in respect of Confidential Information disclosed before its expiry or termination continue for a further three (3) years after it ends.\n\n## 13. Miscellaneous\n[13.1] No failure or delay in exercising any right under this Agreement operates as a waiver of it. If any provision of this Agreement is found to be invalid, the remaining provisions continue in full force.\n[13.2] The Receiving Party shall hold the Disclosing Party harmless from and against all losses of any kind, including indirect and consequential losses and loss of profits, together with all legal costs on a full indemnity basis, arising from any breach of this Agreement by the Receiving Party or its Representatives.\n[13.3] This Agreement does not oblige either party to enter into any further agreement or transaction.\n\n## 14. Governing Law and Jurisdiction\n[14.1] This Agreement shall be governed by and construed in accordance with the laws of England and Wales, and the parties submit to the exclusive jurisdiction of the courts of England and Wales.\n[14.2] This clause applies equally to any dispute or claim arising out of or in connection with this Agreement, whether contractual or non-contractual.\n\n## 15. Signatures\n[15.1] Brindle & Rowe Analytics Limited, by its duly authorised representative. Date: ____________.\n[15.2] Ostara Grid Services Ltd, by its duly authorised representative. Date: ____________.\n</contract>",
+    "schemaName": "nda-clause-map",
+    "jsonSchema": {
+      "$defs": {
+        "__schema0": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "{minLength: 1}"
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "confidential-information": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "permitted-purpose": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "representatives": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "compelled-disclosure": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "standard-of-care": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "term-and-survival": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "return-or-destruction": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "no-licence": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "no-warranty": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "remedies": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "indemnity": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "limitation-of-liability": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "non-solicitation": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "governing-law-and-jurisdiction": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "confidential-information",
+        "exclusions",
+        "permitted-purpose",
+        "representatives",
+        "compelled-disclosure",
+        "standard-of-care",
+        "term-and-survival",
+        "return-or-destruction",
+        "no-licence",
+        "no-warranty",
+        "remedies",
+        "indemnity",
+        "limitation-of-liability",
+        "non-solicitation",
+        "governing-law-and-jurisdiction"
+      ]
+    },
+    "maxTokens": 4096,
+    "sampleIndex": 0
+  },
+  "rawOutput": "{\"confidential-information\":[\"2.1\"],\"exclusions\":[\"3.1\"],\"permitted-purpose\":[\"4.1\",\"7.1\"],\"representatives\":[\"5.1\"],\"compelled-disclosure\":[\"6.1\",\"6.2\"],\"standard-of-care\":[\"4.2\",\"4.3\"],\"term-and-survival\":[\"12.1\",\"12.2\"],\"return-or-destruction\":[],\"no-licence\":[\"7.1\"],\"no-warranty\":[\"8.1\",\"8.2\"],\"remedies\":[\"9.1\",\"9.2\"],\"indemnity\":[\"13.2\"],\"limitation-of-liability\":[\"10.1\",\"10.2\"],\"non-solicitation\":[\"11.1\"],\"governing-law-and-jurisdiction\":[\"14.1\",\"14.2\"]}",
+  "stopReason": "end_turn",
+  "usage": {
+    "inputTokens": 4238,
+    "outputTokens": 939
+  },
+  "latencyMs": 4632.444966,
+  "recordedAt": "2026-11-30T13:24:15.247Z"
+}
