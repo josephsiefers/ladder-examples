@@ -35,6 +35,6 @@ Write only `${OUT_DIR}/blocked.md`, and stop, when:
 - the ticket needs a change under `.github/workflows/`, which is made in a local session. Hand back as soon as you know, before building the rest;
 - a check fails and fixing it is outside the ticket's scope.
 
-`blocked.md` becomes a comment on the ticket, addressed to its owner. Say what you did, what is blocking, and the decision you need. Your commits are not pushed.
+`blocked.md` becomes a comment on the ticket, addressed to its owner. Say what you did, what is blocking, and the decision you need. Your commits are saved in the run's artifact but not pushed, and the workflow adds the commands to recover them after your text. Uncommitted changes aren't saved.
 
 When you stop for the context budget, keep `blocked.md` short: what you built, and what of the ticket remains. Don't propose a split; the owner splits the remainder in a fresh session.
