@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Kestrel Bioanalytics Limited",
-        "role": "both"
-      },
-      {
-        "name": "Marlow Data Systems Ltd",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-03-03"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 60
-    },
-    "governingLaw": "england-and-wales",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Kestrel Bioanalytics Limited\",\"role\":\"both\"},{\"name\":\"Marlow Data Systems Ltd\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-03-03\"},\"term\":{\"kind\":\"fixed\",\"months\":24},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":60},\"governingLaw\":\"england-and-wales\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5619,
     "outputTokens": 262
   },
   "latencyMs": 1671.238977,
-  "recordedAt": "2026-11-22T18:47:41.396Z"
+  "recordedAt": "2026-11-22T18:47:41.396Z",
+  "migrated": true
 }

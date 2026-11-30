@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { MissingApiKeyError, parseOutput } from "./errors";
-import type { Llm } from "./llm";
+import { MissingApiKeyError } from "./errors";
+import type { RawLlm } from "./llm";
 import { DEFAULT_MAX_TOKENS, outputJsonSchema } from "./request";
 
 /** The slice of the SDK's `messages` resource this module uses, so tests can inject a fake. */
@@ -21,17 +21,18 @@ export interface AnthropicLlmOptions {
 
 /**
  * The live LLM: one Messages API call per extraction, using the API's native structured output
- * (`output_config.format`). Sampling parameters stay at API defaults.
+ * (`output_config.format`). Sampling parameters stay at API defaults. It returns the raw output;
+ * `createValidatingLlm` parses and validates it.
  */
 export function createAnthropicLlm({
   apiKey,
   makeClient = (key) => new Anthropic({ apiKey: key }).messages,
   now = () => performance.now(),
-}: AnthropicLlmOptions): Llm {
+}: AnthropicLlmOptions): RawLlm {
   let client: MessagesClient | undefined;
 
   return {
-    async extract(request) {
+    async complete(request) {
       if (!apiKey) throw new MissingApiKeyError();
       client ??= makeClient(apiKey);
       const started = now();
@@ -46,9 +47,9 @@ export function createAnthropicLlm({
       });
       const latencyMs = now() - started;
 
-      const raw = response.content.map((block) => block.text ?? "").join("");
       return {
-        value: parseOutput(raw, request.schema, request.schemaName, response.stop_reason),
+        text: response.content.map((block) => block.text ?? "").join(""),
+        stopReason: response.stop_reason,
         model: request.model,
         usage: {
           inputTokens: response.usage.input_tokens,

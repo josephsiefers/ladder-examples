@@ -212,35 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Pemberton Aerospace Limited",
-        "role": "recipient"
-      },
-      {
-        "name": "Larkspur Machining LLC",
-        "role": "discloser"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "not-stated"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 12
-    },
-    "governingLaw": "new-york",
-    "mutuality": "one-way"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Pemberton Aerospace Limited\",\"role\":\"recipient\"},{\"name\":\"Larkspur Machining LLC\",\"role\":\"discloser\"}],\"effectiveDate\":{\"kind\":\"not-stated\"},\"term\":{\"kind\":\"fixed\",\"months\":24},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":12},\"governingLaw\":\"new-york\",\"mutuality\":\"one-way\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5232,
     "outputTokens": 394
   },
   "latencyMs": 2083.4358349999998,
-  "recordedAt": "2026-11-22T20:54:22.125Z"
+  "recordedAt": "2026-11-22T20:54:22.125Z",
+  "migrated": true
 }

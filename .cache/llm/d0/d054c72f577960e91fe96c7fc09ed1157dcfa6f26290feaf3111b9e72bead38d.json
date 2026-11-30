@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Halden Robotics Pte. Ltd.",
-        "role": "both"
-      },
-      {
-        "name": "Corvane Systems Limited",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-09-01"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 36
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "governingLaw": "singapore",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Halden Robotics Pte. Ltd.\",\"role\":\"both\"},{\"name\":\"Corvane Systems Limited\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-09-01\"},\"term\":{\"kind\":\"fixed\",\"months\":36},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":24},\"governingLaw\":\"singapore\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 4360,
     "outputTokens": 337
   },
   "latencyMs": 1988.3073749999994,
-  "recordedAt": "2026-11-22T18:47:44.378Z"
+  "recordedAt": "2026-11-22T18:47:44.378Z",
+  "migrated": true
 }

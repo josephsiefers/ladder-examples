@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "other",
-    "rationale": "The document's primary purpose is to settle an existing payment dispute over installed racking through a settlement payment, remedial works and release of claims, which matches a settlement agreement rather than any of the listed types."
-  },
+  "rawOutput": "{\"docType\":\"other\",\"rationale\":\"The document's primary purpose is to settle an existing payment dispute over installed racking through a settlement payment, remedial works and release of claims, which matches a settlement agreement rather than any of the listed types.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 1955,
     "outputTokens": 79
   },
   "latencyMs": 1115.6285399999997,
-  "recordedAt": "2026-11-28T01:58:02.819Z"
+  "recordedAt": "2026-11-28T01:58:02.819Z",
+  "migrated": true
 }

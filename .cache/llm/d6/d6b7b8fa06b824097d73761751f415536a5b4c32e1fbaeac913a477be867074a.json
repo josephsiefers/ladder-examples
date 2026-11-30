@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "msa",
-    "rationale": "The document's primary purpose is to set the framework terms (services, fees, IP, liability, term and termination) under which Corvane provides professional services to Fennick over time, with specific work ordered later through statements of work. Its confidentiality-free structure and the stated fact that no services are ordered by this agreement itself confirm it is a master services agreement."
-  },
+  "rawOutput": "{\"docType\":\"msa\",\"rationale\":\"The document's primary purpose is to set the framework terms (services, fees, IP, liability, term and termination) under which Corvane provides professional services to Fennick over time, with specific work ordered later through statements of work. Its confidentiality-free structure and the stated fact that no services are ordered by this agreement itself confirm it is a master services agreement.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2153,
     "outputTokens": 126
   },
   "latencyMs": 1238.1038879999996,
-  "recordedAt": "2026-11-28T14:19:12.082Z"
+  "recordedAt": "2026-11-28T14:19:12.082Z",
+  "migrated": true
 }

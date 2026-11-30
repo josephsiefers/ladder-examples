@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "other",
-    "rationale": "The document is titled and written as a settlement letter whose primary purpose is to resolve a County Court dispute over installation payment, with a settlement sum, remedial works, release of claims and discontinuance. Its confidentiality clause in section 8 is a secondary provision and does not make it an NDA."
-  },
+  "rawOutput": "{\"docType\":\"other\",\"rationale\":\"The document is titled and written as a settlement letter whose primary purpose is to resolve a County Court dispute over installation payment, with a settlement sum, remedial works, release of claims and discontinuance. Its confidentiality clause in section 8 is a secondary provision and does not make it an NDA.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 3174,
     "outputTokens": 110
   },
   "latencyMs": 1617.3289779999977,
-  "recordedAt": "2026-11-28T14:19:22.269Z"
+  "recordedAt": "2026-11-28T14:19:22.269Z",
+  "migrated": true
 }

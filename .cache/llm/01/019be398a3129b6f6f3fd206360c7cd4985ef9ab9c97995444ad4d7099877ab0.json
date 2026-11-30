@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "dpa",
-    "rationale": "The document's primary purpose is to govern Ridgeway's processing of Coldharbour employees' personal data on its behalf, covering instructions, security, sub-processors, international transfers, breach notice, data subject requests and deletion, as data protection law requires. Its title and structure confirm it is a data processing agreement rather than a services framework or confidentiality agreement."
-  },
+  "rawOutput": "{\"docType\":\"dpa\",\"rationale\":\"The document's primary purpose is to govern Ridgeway's processing of Coldharbour employees' personal data on its behalf, covering instructions, security, sub-processors, international transfers, breach notice, data subject requests and deletion, as data protection law requires. Its title and structure confirm it is a data processing agreement rather than a services framework or confidentiality agreement.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2330,
     "outputTokens": 135
   },
   "latencyMs": 934.4539609999993,
-  "recordedAt": "2026-11-28T01:58:08.139Z"
+  "recordedAt": "2026-11-28T01:58:08.139Z",
+  "migrated": true
 }

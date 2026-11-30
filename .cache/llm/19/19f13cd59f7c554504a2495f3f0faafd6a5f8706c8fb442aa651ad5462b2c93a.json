@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "other",
-    "rationale": "The document is a letter of intent whose primary purpose is to set out the principal, mostly non-binding terms on which Greystone would acquire Ashby Bakery Limited. Its binding confidentiality and exclusivity paragraphs are secondary and do not make it an NDA."
-  },
+  "rawOutput": "{\"docType\":\"other\",\"rationale\":\"The document is a letter of intent whose primary purpose is to set out the principal, mostly non-binding terms on which Greystone would acquire Ashby Bakery Limited. Its binding confidentiality and exclusivity paragraphs are secondary and do not make it an NDA.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2142,
     "outputTokens": 196
   },
   "latencyMs": 1994.962337,
-  "recordedAt": "2026-11-25T03:32:22.365Z"
+  "recordedAt": "2026-11-25T03:32:22.365Z",
+  "migrated": true
 }

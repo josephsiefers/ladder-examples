@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Corvid Therapeutics, Inc.",
-        "role": "discloser"
-      },
-      {
-        "name": "Lantern Ridge Capital LLC",
-        "role": "recipient"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-07-14"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 18
-    },
-    "governingLaw": "new-york",
-    "mutuality": "one-way"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Corvid Therapeutics, Inc.\",\"role\":\"discloser\"},{\"name\":\"Lantern Ridge Capital LLC\",\"role\":\"recipient\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-07-14\"},\"term\":{\"kind\":\"fixed\",\"months\":24},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":18},\"governingLaw\":\"new-york\",\"mutuality\":\"one-way\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5105,
     "outputTokens": 355
   },
   "latencyMs": 2015.7745939999995,
-  "recordedAt": "2026-11-22T20:54:25.987Z"
+  "recordedAt": "2026-11-22T20:54:25.987Z",
+  "migrated": true
 }

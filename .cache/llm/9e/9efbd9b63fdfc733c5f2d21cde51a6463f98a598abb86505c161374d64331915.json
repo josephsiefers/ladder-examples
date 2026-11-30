@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document is a mutual confidentiality agreement whose primary purpose is to protect confidential information exchanged between the parties while they explore a possible collaboration; most clauses define confidential information and the duties to keep it secret, so it is an NDA despite incidental indemnity and non-solicitation terms."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document is a mutual confidentiality agreement whose primary purpose is to protect confidential information exchanged between the parties while they explore a possible collaboration; most clauses define confidential information and the duties to keep it secret, so it is an NDA despite incidental indemnity and non-solicitation terms.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 3432,
     "outputTokens": 113
   },
   "latencyMs": 1202.5767320000014,
-  "recordedAt": "2026-11-28T14:19:14.165Z"
+  "recordedAt": "2026-11-28T14:19:14.165Z",
+  "migrated": true
 }

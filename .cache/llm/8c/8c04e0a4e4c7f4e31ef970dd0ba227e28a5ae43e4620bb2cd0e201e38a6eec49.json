@@ -212,34 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Thornbury Mining Corp.",
-        "role": "recipient"
-      },
-      {
-        "name": "Kingsmere Geoscience Inc.",
-        "role": "discloser"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "last-signature"
-    },
-    "term": {
-      "kind": "until-terminated",
-      "noticeDays": 45
-    },
-    "survivalPeriod": {
-      "kind": "indefinite"
-    },
-    "governingLaw": "ontario",
-    "mutuality": "one-way"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Thornbury Mining Corp.\",\"role\":\"recipient\"},{\"name\":\"Kingsmere Geoscience Inc.\",\"role\":\"discloser\"}],\"effectiveDate\":{\"kind\":\"last-signature\"},\"term\":{\"kind\":\"until-terminated\",\"noticeDays\":45},\"survivalPeriod\":{\"kind\":\"indefinite\"},\"governingLaw\":\"ontario\",\"mutuality\":\"one-way\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5219,
     "outputTokens": 337
   },
   "latencyMs": 1977.7726189999994,
-  "recordedAt": "2026-11-22T20:54:37.440Z"
+  "recordedAt": "2026-11-22T20:54:37.440Z",
+  "migrated": true
 }

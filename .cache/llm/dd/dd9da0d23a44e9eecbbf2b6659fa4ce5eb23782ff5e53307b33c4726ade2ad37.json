@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "other",
-    "rationale": "The document is an audit engagement letter whose primary purpose is to set out the terms of an external audit of the Company's financial statements, including scope, responsibilities, fees and liability. It is not a confidentiality agreement, framework services contract for ongoing services, data processing agreement, or project-specific statement of work, so it falls under other."
-  },
+  "rawOutput": "{\"docType\":\"other\",\"rationale\":\"The document is an audit engagement letter whose primary purpose is to set out the terms of an external audit of the Company's financial statements, including scope, responsibilities, fees and liability. It is not a confidentiality agreement, framework services contract for ongoing services, data processing agreement, or project-specific statement of work, so it falls under other.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2007,
     "outputTokens": 121
   },
   "latencyMs": 1721.323723999998,
-  "recordedAt": "2026-11-28T14:19:21.843Z"
+  "recordedAt": "2026-11-28T14:19:21.843Z",
+  "migrated": true
 }

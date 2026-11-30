@@ -1,11 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { CacheMissError, createFakeLlm, type StructuredRequest } from "../llm";
+import {
+  CacheMissError,
+  createCachedLlm,
+  createFakeLlm,
+  createMemoryCacheStore,
+  InvalidOutputError,
+  type StructuredRequest,
+} from "../llm";
+import { renderReport } from "./report";
 import { runEval } from "./runner";
 import type { EvalCase, EvalDefinition } from "./types";
 
 const valueSchema = z.object({ colour: z.string(), size: z.number() });
 type Toy = z.infer<typeof valueSchema>;
+
+/** The toy eval's request for one case's input. */
+const toyRequest = (prompt: string) => ({
+  model: "claude-haiku-5-5" as const,
+  system: "toy",
+  prompt,
+  schema: valueSchema,
+  schemaName: "toy",
+});
 
 /** A toy eval: each case's input is sent as the prompt; the model's answer is the output. */
 function toyEval(overrides: Partial<EvalDefinition<{ text: string }, Toy>> = {}) {
@@ -15,14 +32,7 @@ function toyEval(overrides: Partial<EvalDefinition<{ text: string }, Toy>> = {})
     inputSchema: z.object({ text: z.string() }),
     goldSchema: valueSchema,
     async run(input, { llm, sampleIndex }) {
-      const { value } = await llm.extract({
-        model: "claude-haiku-5-5",
-        system: "toy",
-        prompt: input.text,
-        schema: valueSchema,
-        schemaName: "toy",
-        sampleIndex,
-      });
+      const { value } = await llm.extract({ ...toyRequest(input.text), sampleIndex });
       return value;
     },
     score: (output, gold) => ({
@@ -44,6 +54,10 @@ const cases: EvalCase<{ text: string }, Toy>[] = ["a", "b", "c"].map((id) => ({
   input: { text: id },
   gold,
 }));
+
+/** Answers gold, except the call with system prompt "second", whose output is invalid. */
+const failSecond = (request: StructuredRequest<unknown>) =>
+  request.system === "second" ? { colour: "red", size: "big" } : gold;
 
 describe("runEval", () => {
   it("runs every (case, run) pair exactly once, passing the run number as the sample index", async () => {
@@ -140,7 +154,14 @@ describe("runEval", () => {
           "error: Model output does not match schema 'toy': colour: Invalid input: expected string, received number; size: Invalid input: expected number, received undefined.",
         size: "error: Model output does not match schema 'toy': colour: Invalid input: expected string, received number; size: Invalid input: expected number, received undefined.",
       },
-      calls: [],
+      calls: [
+        {
+          model: "claude-haiku-5-5",
+          usage: { inputTokens: 0, outputTokens: 0 },
+          latencyMs: 0,
+          cached: false,
+        },
+      ],
     });
     expect(failed?.error).toContain('Raw output:\n{"colour":7}');
     expect(failed?.output).toBeUndefined();
@@ -182,6 +203,72 @@ describe("runEval", () => {
       { ...call, latencyMs: 1200 },
       { ...call, latencyMs: 1200 },
     ]);
+  });
+
+  it("records a failed call's stats once, after the valid calls before it, live and replayed", async () => {
+    const validThenInvalid = toyEval({
+      async run(input, { llm, sampleIndex }) {
+        await toyEval().run(input, { llm, sampleIndex });
+        const second = { ...toyRequest(input.text), system: "second", sampleIndex };
+        return (await llm.extract(second)).value as Toy;
+      },
+    });
+    const llmCache = createMemoryCacheStore();
+    const runThrough = (mode: "read-through" | "replay-only") => {
+      const model = createFakeLlm(failSecond, {
+        usage: { inputTokens: 1000, outputTokens: 50 },
+        latencyMs: 1200,
+      });
+      const llm = createCachedLlm(model, { mode, store: llmCache });
+      return runEval(validThenInvalid, cases.slice(0, 1), { llm, split: "smoke", runs: 1 });
+    };
+
+    const live = await runThrough("read-through");
+    const replayed = await runThrough("replay-only");
+
+    const call = {
+      model: "claude-haiku-5-5",
+      usage: { inputTokens: 1000, outputTokens: 50 },
+      latencyMs: 1200,
+    };
+    expect(live.results[0]?.error).toMatch(/^Model output does not match schema 'toy': size:/);
+    expect(live.results[0]?.calls).toEqual([
+      { ...call, cached: false },
+      { ...call, cached: false },
+    ]);
+    expect(replayed.results[0]?.error).toBe(live.results[0]?.error);
+    expect(replayed.results[0]?.calls).toEqual([
+      { ...call, cached: true },
+      { ...call, cached: true },
+    ]);
+    expect(renderReport(live, () => "")).toContain(
+      "Totals: 2 calls · live 2 · cached 0 · 2,000 input tokens · 100 output tokens · 1 failed case run",
+    );
+    expect(renderReport(replayed, () => "")).toContain(
+      "Totals: 2 calls · live 0 · cached 2 · 2,000 input tokens · 100 output tokens · 1 failed case run",
+    );
+  });
+
+  it("rethrows an invalid output so the definition can see it", async () => {
+    let seen: unknown;
+    const catching = toyEval({
+      async run(input, context) {
+        try {
+          return await toyEval().run(input, context);
+        } catch (error) {
+          seen = error;
+          throw error;
+        }
+      },
+    });
+
+    await runEval(catching, cases.slice(0, 1), {
+      llm: createFakeLlm(() => ({ colour: 1 })),
+      split: "smoke",
+      runs: 1,
+    });
+
+    expect(seen).toBeInstanceOf(InvalidOutputError);
   });
 
   it("describes the run: eval, split, runs, concurrency, fields, cases, start and wall time", async () => {

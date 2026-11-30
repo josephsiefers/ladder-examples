@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "msa",
-    "rationale": "The document is a framework services agreement setting master terms (services, fees, IP, liability, term) under which the supplier provides services over time, with individual engagements ordered later via statements of work; its confidentiality clause is only a secondary section."
-  },
+  "rawOutput": "{\"docType\":\"msa\",\"rationale\":\"The document is a framework services agreement setting master terms (services, fees, IP, liability, term) under which the supplier provides services over time, with individual engagements ordered later via statements of work; its confidentiality clause is only a secondary section.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2326,
     "outputTokens": 90
   },
   "latencyMs": 1371.1561069999998,
-  "recordedAt": "2026-11-28T14:19:10.863Z"
+  "recordedAt": "2026-11-28T14:19:10.863Z",
+  "migrated": true
 }

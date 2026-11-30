@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document is a one-way confidentiality agreement whose primary purpose is to protect information Halden discloses to Brightwater so it can evaluate a possible investment; nearly all clauses define confidential information and the recipient's secrecy obligations, so it is an NDA despite its investment context."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document is a one-way confidentiality agreement whose primary purpose is to protect information Halden discloses to Brightwater so it can evaluate a possible investment; nearly all clauses define confidential information and the recipient's secrecy obligations, so it is an NDA despite its investment context.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2267,
     "outputTokens": 109
   },
   "latencyMs": 925.6900790000002,
-  "recordedAt": "2026-11-24T02:58:12.575Z"
+  "recordedAt": "2026-11-24T02:58:12.575Z",
+  "migrated": true
 }

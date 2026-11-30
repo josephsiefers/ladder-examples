@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document is titled and structured as a non-disclosure agreement whose primary purpose is protecting Confidential Information disclosed by Corvid to Lantern Ridge for evaluating a possible minority investment; most clauses define confidential information and the obligations to keep it secret, so it is an NDA despite its indemnity, liability and jurisdiction sections."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document is titled and structured as a non-disclosure agreement whose primary purpose is protecting Confidential Information disclosed by Corvid to Lantern Ridge for evaluating a possible minority investment; most clauses define confidential information and the obligations to keep it secret, so it is an NDA despite its indemnity, liability and jurisdiction sections.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 3346,
     "outputTokens": 132
   },
   "latencyMs": 1920.774523,
-  "recordedAt": "2026-11-28T14:19:20.155Z"
+  "recordedAt": "2026-11-28T14:19:20.155Z",
+  "migrated": true
 }

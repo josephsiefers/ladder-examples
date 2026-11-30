@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Harrow Therapeutics, Inc.",
-        "role": "discloser"
-      },
-      {
-        "name": "Pellucid Capital Partners LLC",
-        "role": "recipient"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-07-14"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 18
-    },
-    "governingLaw": "new-york",
-    "mutuality": "one-way"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Harrow Therapeutics, Inc.\",\"role\":\"discloser\"},{\"name\":\"Pellucid Capital Partners LLC\",\"role\":\"recipient\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-07-14\"},\"term\":{\"kind\":\"fixed\",\"months\":24},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":18},\"governingLaw\":\"new-york\",\"mutuality\":\"one-way\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 4766,
     "outputTokens": 286
   },
   "latencyMs": 1583.137753,
-  "recordedAt": "2026-11-22T18:47:43.512Z"
+  "recordedAt": "2026-11-22T18:47:43.512Z",
+  "migrated": true
 }

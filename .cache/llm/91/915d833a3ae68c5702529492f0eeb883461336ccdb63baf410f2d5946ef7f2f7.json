@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "sow",
-    "rationale": "The document expressly orders one specific project (warehouse system implementation) under an existing master services agreement, setting its scope, deliverables, milestones, acceptance and fixed-price fees; the confidentiality and IP sections are secondary to that primary purpose."
-  },
+  "rawOutput": "{\"docType\":\"sow\",\"rationale\":\"The document expressly orders one specific project (warehouse system implementation) under an existing master services agreement, setting its scope, deliverables, milestones, acceptance and fixed-price fees; the confidentiality and IP sections are secondary to that primary purpose.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2537,
     "outputTokens": 99
   },
   "latencyMs": 1105.4063390000001,
-  "recordedAt": "2026-11-28T01:57:57.385Z"
+  "recordedAt": "2026-11-28T01:57:57.385Z",
+  "migrated": true
 }

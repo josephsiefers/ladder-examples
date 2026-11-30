@@ -22,6 +22,7 @@ import {
   createCappedLlm,
   createFileCacheStore,
   formatCallSummary,
+  type RawLlm,
 } from "./core/llm";
 import {
   createSnapshotEval,
@@ -36,18 +37,20 @@ import {
   triageDocument,
 } from "./usecases/02-intake-triage";
 
-/**
- * Everything a command touches outside its own code, so tests can run the CLI offline: each use
- * case's deps, plus the CLI's own. `llm` is the live LLM; commands call it through the LLM cache
- * in `llmCache`.
- */
-export type CliDeps = SnapshotDeps &
+/** What a command touches outside its own code: each use case's deps, plus the CLI's own. */
+type CommandDeps = SnapshotDeps &
   TriageDeps & {
     llmCache: CacheStore;
     evalStore: EvalStore;
     stdout: (text: string) => void;
     stderr: (text: string) => void;
   };
+
+/**
+ * The CLI's deps, so tests can run it offline. `llm` is the live model's raw call; commands call
+ * it through the LLM cache in `llmCache`, which validates its output.
+ */
+export type CliDeps = Omit<CommandDeps, "llm"> & { llm: RawLlm };
 
 interface CacheOptions {
   live?: boolean;
@@ -80,7 +83,7 @@ function positiveInteger(value: string): number {
 async function runEvalCommand<Input, Value>(
   definition: EvalDefinition<Input, Value>,
   { split, runs, concurrency }: EvalOptions,
-  deps: CliDeps,
+  deps: CommandDeps,
 ): Promise<void> {
   const cases = await deps.evalStore.loadCases(definition, split);
   deps.stderr(
@@ -99,7 +102,7 @@ async function runEvalCommand<Input, Value>(
 async function reviewSheetCommand<Input, Value>(
   definition: EvalDefinition<Input, Value>,
   { split, record: chosen }: EvalOptions,
-  deps: CliDeps,
+  deps: CommandDeps,
 ): Promise<void> {
   const { record, path } = chosen
     ? await deps.evalStore.loadRunRecord(resolve(chosen))
@@ -150,7 +153,7 @@ export function buildProgram(deps: CliDeps): Command {
     );
 
   /** The deps with the live LLM behind the cache, in the mode the global flags ask for. */
-  const cachedDeps = (): CliDeps => ({
+  const cachedDeps = (): CommandDeps => ({
     ...deps,
     llm: createCachedLlm(deps.llm, {
       mode: cacheMode(program.opts<CacheOptions>()),

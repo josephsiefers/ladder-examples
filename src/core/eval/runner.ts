@@ -1,4 +1,4 @@
-import { type CallStats, type Llm, LlmCacheError } from "../llm";
+import { type CallStats, InvalidOutputError, type Llm, LlmCacheError } from "../llm";
 import type { CaseRun, EvalCase, EvalDefinition, RunRecord, Split } from "./types";
 
 export const DEFAULT_RUNS = 3;
@@ -70,9 +70,15 @@ async function runPair<Input, Value>(
   const calls: CallStats[] = [];
   const recording: Llm = {
     async extract(request) {
-      const { value, ...stats } = await llm.extract(request);
-      calls.push(stats);
-      return { value, ...stats };
+      try {
+        const { value, ...stats } = await llm.extract(request);
+        calls.push(stats);
+        return { value, ...stats };
+      } catch (error) {
+        // An invalid output still cost a call, so it counts in the totals.
+        if (error instanceof InvalidOutputError) calls.push(error.stats);
+        throw error;
+      }
     },
   };
   const expected = definition.describe(evalCase.gold);

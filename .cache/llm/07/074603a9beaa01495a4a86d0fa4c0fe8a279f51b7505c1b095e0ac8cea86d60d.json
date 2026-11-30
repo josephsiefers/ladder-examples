@@ -212,35 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Hollis & Crane Consulting LLP",
-        "role": "both"
-      },
-      {
-        "name": "Mirabel Genomics Inc.",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2026-02-02"
-    },
-    "term": {
-      "kind": "until-terminated",
-      "noticeDays": 90
-    },
-    "survivalPeriod": {
-      "kind": "indefinite"
-    },
-    "governingLaw": "california",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Hollis & Crane Consulting LLP\",\"role\":\"both\"},{\"name\":\"Mirabel Genomics Inc.\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2026-02-02\"},\"term\":{\"kind\":\"until-terminated\",\"noticeDays\":90},\"survivalPeriod\":{\"kind\":\"indefinite\"},\"governingLaw\":\"california\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5191,
     "outputTokens": 329
   },
   "latencyMs": 1503.350964000001,
-  "recordedAt": "2026-11-22T20:54:35.090Z"
+  "recordedAt": "2026-11-22T20:54:35.090Z",
+  "migrated": true
 }

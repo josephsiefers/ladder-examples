@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "other",
-    "rationale": "The document is a letter of intent setting out the principal non-binding terms for acquiring the shares of Ashby Bakery Limited; its binding confidentiality and exclusivity paragraphs are secondary to that primary purpose, so it is 'other' rather than 'nda'."
-  },
+  "rawOutput": "{\"docType\":\"other\",\"rationale\":\"The document is a letter of intent setting out the principal non-binding terms for acquiring the shares of Ashby Bakery Limited; its binding confidentiality and exclusivity paragraphs are secondary to that primary purpose, so it is 'other' rather than 'nda'.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2142,
     "outputTokens": 105
   },
   "latencyMs": 2382.237403,
-  "recordedAt": "2026-11-25T03:32:22.691Z"
+  "recordedAt": "2026-11-25T03:32:22.691Z",
+  "migrated": true
 }

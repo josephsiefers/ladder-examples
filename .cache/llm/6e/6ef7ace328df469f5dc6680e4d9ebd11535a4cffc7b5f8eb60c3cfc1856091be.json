@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Cobalt Harbour Shipping Limited",
-        "role": "discloser"
-      },
-      {
-        "name": "Wrenfield Insurance Brokers Ltd",
-        "role": "recipient"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2025-05-12"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 36
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 60
-    },
-    "governingLaw": "england-and-wales",
-    "mutuality": "one-way"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Cobalt Harbour Shipping Limited\",\"role\":\"discloser\"},{\"name\":\"Wrenfield Insurance Brokers Ltd\",\"role\":\"recipient\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2025-05-12\"},\"term\":{\"kind\":\"fixed\",\"months\":36},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":60},\"governingLaw\":\"england-and-wales\",\"mutuality\":\"one-way\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5206,
     "outputTokens": 346
   },
   "latencyMs": 1917.3098420000006,
-  "recordedAt": "2026-11-22T20:54:29.868Z"
+  "recordedAt": "2026-11-22T20:54:29.868Z",
+  "migrated": true
 }

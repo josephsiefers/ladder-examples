@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "msa",
-    "rationale": "The document is titled and structured as a master services agreement whose primary purpose is to set framework terms (services standard, fees, IP, liability, term) under which the supplier provides warehouse software services, with individual projects to follow under separate SOWs. The confidentiality section in clause 5 is only a part of that framework and does not make it an NDA."
-  },
+  "rawOutput": "{\"docType\":\"msa\",\"rationale\":\"The document is titled and structured as a master services agreement whose primary purpose is to set framework terms (services standard, fees, IP, liability, term) under which the supplier provides warehouse software services, with individual projects to follow under separate SOWs. The confidentiality section in clause 5 is only a part of that framework and does not make it an NDA.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2288,
     "outputTokens": 124
   },
   "latencyMs": 2089.4742060000003,
-  "recordedAt": "2026-11-24T02:58:12.665Z"
+  "recordedAt": "2026-11-24T02:58:12.665Z",
+  "migrated": true
 }

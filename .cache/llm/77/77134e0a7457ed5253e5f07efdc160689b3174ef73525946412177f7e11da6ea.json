@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "dpa",
-    "rationale": "Although titled a 'Data Sharing Agreement' and containing a confidentiality clause, its primary purpose is to govern Ridgeway's processing of Coldharbour's employees' personal data on Coldharbour's behalf, covering instructions, security, sub-processors, transfers, breach notification, and data subject requests, as data protection law requires."
-  },
+  "rawOutput": "{\"docType\":\"dpa\",\"rationale\":\"Although titled a 'Data Sharing Agreement' and containing a confidentiality clause, its primary purpose is to govern Ridgeway's processing of Coldharbour's employees' personal data on Coldharbour's behalf, covering instructions, security, sub-processors, transfers, breach notification, and data subject requests, as data protection law requires.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 2560,
     "outputTokens": 131
   },
   "latencyMs": 1144.0168369999992,
-  "recordedAt": "2026-11-28T14:19:15.445Z"
+  "recordedAt": "2026-11-28T14:19:15.445Z",
+  "migrated": true
 }

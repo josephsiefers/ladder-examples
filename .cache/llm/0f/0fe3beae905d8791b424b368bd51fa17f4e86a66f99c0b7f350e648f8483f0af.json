@@ -212,36 +212,13 @@
     "maxTokens": 4096,
     "sampleIndex": 2
   },
-  "value": {
-    "parties": [
-      {
-        "name": "Brackenfield Foods Limited",
-        "role": "both"
-      },
-      {
-        "name": "Northcote Logistics Inc.",
-        "role": "both"
-      }
-    ],
-    "effectiveDate": {
-      "kind": "date",
-      "value": "2026-01-21"
-    },
-    "term": {
-      "kind": "fixed",
-      "months": 36
-    },
-    "survivalPeriod": {
-      "kind": "fixed",
-      "months": 24
-    },
-    "governingLaw": "ontario",
-    "mutuality": "mutual"
-  },
+  "rawOutput": "{\"parties\":[{\"name\":\"Brackenfield Foods Limited\",\"role\":\"both\"},{\"name\":\"Northcote Logistics Inc.\",\"role\":\"both\"}],\"effectiveDate\":{\"kind\":\"date\",\"value\":\"2026-01-21\"},\"term\":{\"kind\":\"fixed\",\"months\":36},\"survivalPeriod\":{\"kind\":\"fixed\",\"months\":24},\"governingLaw\":\"ontario\",\"mutuality\":\"mutual\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 5248,
     "outputTokens": 310
   },
   "latencyMs": 2155.1204240000006,
-  "recordedAt": "2026-11-22T20:54:33.581Z"
+  "recordedAt": "2026-11-22T20:54:33.581Z",
+  "migrated": true
 }

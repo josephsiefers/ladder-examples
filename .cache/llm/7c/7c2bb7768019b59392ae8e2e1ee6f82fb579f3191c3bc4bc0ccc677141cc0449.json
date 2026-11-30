@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 1
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document's primary purpose is to protect confidential information Veridian discloses to Saltmarsh for a possible fraud-scoring pilot; most clauses define confidential information and the obligations to keep it secret, despite its one-way structure and a few non-NDA clauses like indemnity and governing law."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document's primary purpose is to protect confidential information Veridian discloses to Saltmarsh for a possible fraud-scoring pilot; most clauses define confidential information and the obligations to keep it secret, despite its one-way structure and a few non-NDA clauses like indemnity and governing law.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 3491,
     "outputTokens": 113
   },
   "latencyMs": 1037.1225380000005,
-  "recordedAt": "2026-11-28T14:19:12.452Z"
+  "recordedAt": "2026-11-28T14:19:12.452Z",
+  "migrated": true
 }

@@ -30,14 +30,13 @@
     "maxTokens": 4096,
     "sampleIndex": 0
   },
-  "value": {
-    "docType": "nda",
-    "rationale": "The document is titled and structured as a mutual non-disclosure agreement whose primary purpose is protecting confidential information exchanged between Tidewell and Quillon while they discuss a possible integration; most clauses define confidential information and the duties to keep it secret."
-  },
+  "rawOutput": "{\"docType\":\"nda\",\"rationale\":\"The document is titled and structured as a mutual non-disclosure agreement whose primary purpose is protecting confidential information exchanged between Tidewell and Quillon while they discuss a possible integration; most clauses define confidential information and the duties to keep it secret.\"}",
+  "stopReason": null,
   "usage": {
     "inputTokens": 3398,
     "outputTokens": 100
   },
   "latencyMs": 1651.2025750000003,
-  "recordedAt": "2026-11-28T14:19:06.456Z"
+  "recordedAt": "2026-11-28T14:19:06.456Z",
+  "migrated": true
 }
